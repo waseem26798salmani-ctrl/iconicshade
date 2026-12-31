@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="L'Oréal Majirel Shade Code Decoder — Salon Floor Edition. Offline-ready single-page stylist reference with live shade decoder, shade card, 30 salon cocktails, red care, backwash rescue timer, SVG sectioning guide, and multi-brand developer calculator." />
+  <title>L'Oréal Majirel Shade Code Decoder — Salon Floor Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1B19'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23F9F6F1'%3EM%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* ===== Minimalist Salon Floor Design Tokens ===== */
+    :root {
+      --bg: #F9F6F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EEE6;
+      --border: #D5CEC5;
+      --border-strong: #B9B0A4;
+      --pill: #EBE5DC;
+      --pill-hover: #E0D8CC;
+      --ink: #1C1B19;
+      --ink-muted: #5E584F;
+      --ink-subtle: #787167;
+      --ok-bg: #EBF2EC;
+      --ok-ink: #274D30;
+      --ok-border: #C4D8C7;
+      --warn-bg: #F8EFE1;
+      --warn-ink: #6A4414;
+      --warn-border: #E5CFA8;
+      --err-bg: #F8EAE8;
+      --err-ink: #7A2B24;
+      --err-border: #E3BEB9;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-xs: 0 1px 2px rgba(28, 27, 25, 0.04);
+      --shadow-sm: 0 4px 12px rgba(28, 27, 25, 0.06);
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ===== Sticky Top Header & Scrollable Tab Bar ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 246, 241, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok-ink);
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 10px;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--pill);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--pill);
+      color: var(--ink);
+    }
+
+    .tab-btn.active .tab-num {
+      background: rgba(249, 246, 241, 0.22);
+      color: var(--bg);
+    }
+
+    /* ===== Main Container ===== */
+    .app-main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Shared Section & Card Styles ===== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0 10px;
+    }
+
+    .section-head:first-child {
+      margin-top: 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      background: var(--pill);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pill-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink-muted);
+    }
+
+    .pill-dark {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-border);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: var(--warn-border);
+    }
+
+    .pill-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border-color: var(--err-border);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--pill-hover);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: var(--pill);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--pill-hover);
+      opacity: 1;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--pill);
+      opacity: 1;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+
+    .btn.copied {
+      background: var(--ok-ink);
+      border-color: var(--ok-ink);
+      color: #FFFFFF;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(28, 27, 25, 0.08);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .search-wrap .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-subtle);
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    .search-wrap .input-box {
+      padding-left: 33px;
+      padding-right: 34px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: var(--pill);
+      color: var(--ink-muted);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .header-inner { padding: 10px 12px 0; }
+      .app-main { padding: 12px 12px 48px; }
+      .brand-title { font-size: 16px; }
+      .status-chip { display: none; }
+    }
+
+    /* ===== Hair Swatch Realism Helper ===== */
+    .hair-swatch {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid rgba(28, 27, 25, 0.14);
+      transition: filter 0.25s ease, background 0.25s ease;
+    }
+
+    .hair-swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          rgba(0, 0, 0, 0.05) 1px,
+          rgba(0, 0, 0, 0.05) 3px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12) 0%,
+          rgba(255, 255, 255, 0.28) 34%,
+          rgba(0, 0, 0, 0.06) 58%,
+          rgba(0, 0, 0, 0.22) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* Lighting toggle effect */
+    .lighting-warm .hair-swatch-lit {
+      filter: sepia(0.24) saturate(1.12) brightness(1.02) hue-rotate(-5deg);
+    }
+
+    .lighting-daylight .hair-swatch-lit {
+      filter: none;
+    }
+
+    /* ===== TAB 1: Decoder & Shade Card ===== */
+    .decoder-top-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .decoder-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .code-input {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      padding: 10px 12px;
+    }
+
+    .example-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .example-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.14s ease;
+    }
+
+    .example-pill:hover { background: var(--pill-hover); }
+    .example-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .lighting-toggle {
+      display: flex;
+      padding: 3px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 3px;
+    }
+
+    .lighting-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.15s ease;
+    }
+
+    .lighting-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .swatch-hero {
+      height: 124px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-hero-badge {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .decoder-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .decoded-code {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .decoded-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .breakdown-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .breakdown-cols { grid-template-columns: 1fr; }
+    }
+
+    .b-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .b-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      margin-bottom: 3px;
+    }
+
+    .b-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(28, 27, 25, 0.25);
+      flex-shrink: 0;
+    }
+
+    .b-desc {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .ratio-wrap {
+      margin-top: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .ratio-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 27, 25, 0.16);
+      background: var(--pill);
+    }
+
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: width 0.3s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .lighting-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .disclaimer-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Shade Card Grid */
+    .shade-group {
+      margin-top: 14px;
+    }
+
+    .shade-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .shade-tile {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .shade-tile:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .shade-tile.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--ink);
+      background: var(--bg);
+    }
+
+    .shade-tile-swatch {
+      height: 44px;
+      width: 100%;
+      border-radius: 7px;
+      margin-bottom: 6px;
+    }
+
+    .shade-tile-code {
+      font-size: 13.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .shade-tile-name {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* ===== TAB 2: 30 Salon Cocktails ===== */
+    .rules-banner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .rules-banner { grid-template-columns: 1fr; }
+    }
+
+    .rule-mini {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .rule-mini strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    .rule-mini span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .cocktail-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cocktail-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .swatch-dot-lg {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(28, 27, 25, 0.2);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .cocktail-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .cocktail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .formula-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .cocktail-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cocktail-finish {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* ===== TAB 3: Client Terms ===== */
+    .term-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .term-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .term-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .code-chip-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--pill);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .code-chip-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .neutralize-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .neutralize-strip { grid-template-columns: 1fr; }
+    }
+
+    .neut-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+    }
+
+    .neut-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    /* ===== TAB 4: Red Care & Pigment Masks ===== */
+    .rule-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rule-card h4 {
+      margin: 0 0 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .booster-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 27, 25, 0.16);
+      margin: 10px 0 12px;
+    }
+
+    .booster-calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .booster-slider {
+      flex: 1 1 140px;
+      accent-color: var(--ink);
+    }
+
+    /* ===== TAB 5: Backwash Rescue ===== */
+    .scenario-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .scenario-banner { grid-template-columns: 1fr; }
+    }
+
+    .ba-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ba-box {
+      width: 112px;
+      text-align: center;
+    }
+
+    .ba-swatch {
+      height: 60px;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 5px;
+    }
+
+    .ba-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ba-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .timer-card {
+      text-align: center;
+      padding: 20px 16px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timer-card.alerting {
+      background: var(--err-bg);
+      border-color: var(--err-ink);
+      animation: timerPulse 0.85s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(122, 43, 36, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(122, 43, 36, 0); }
+    }
+
+    .timer-display {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin: 8px 0 10px;
+      color: var(--ink);
+    }
+
+    .timer-progress {
+      max-width: 360px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .rescue-option {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rescue-option:hover { border-color: var(--ink); }
+    .rescue-option.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .rescue-steps {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .rescue-steps li { margin-bottom: 3px; }
+
+    /* ===== TAB 6: Pro Floor Guide ===== */
+    .svg-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .head-svg-wrap {
+      width: 100%;
+      max-width: 190px;
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .head-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sop-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sop-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sop-bar-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .checklist-group {
+      margin-top: 12px;
+    }
+
+    .checklist-group-head {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-item.checked {
+      background: var(--surface-soft);
+      border-color: var(--ok-border);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--ink-subtle);
+    }
+
+    .check-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* ===== TAB 7: Developers & Mix Calculator ===== */
+    .rule-125 {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rule-125-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rule-125-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .rule-125-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 720px) {
+      .rule-125-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-125-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .rule-125-item strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12.5px;
+    }
+
+    .oxy-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .oxy-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .oxy-vol {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .oxy-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .oxy-block-label {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: inline-block;
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .preset-btn:hover { border-color: var(--ink); }
+    .preset-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .preset-brand {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+    }
+
+    .preset-btn.active .preset-brand {
+      color: rgba(249, 246, 241, 0.72);
+    }
+
+    .preset-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .preset-ratio {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--ink-muted);
+    }
+
+    .preset-btn.active .preset-ratio {
+      color: rgba(249, 246, 241, 0.88);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .result-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .result-tile.total {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .result-num {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .result-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .result-tile.total .result-lbl {
+      color: rgba(249, 246, 241, 0.78);
+    }
+
+    .quick-weights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.master-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr.master-row:hover {
+      background: var(--bg);
+    }
+
+    tbody tr.master-row.active {
+      background: var(--pill);
+    }
+
+    /* ===== Toast Notification ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+    }
+  </style>
+</head>
+<body class="lighting-daylight">
+  <!-- ===== STICKY TOP HEADER & TAB BAR ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <h1 class="brand-title">L'Oréal Majirel Shade Code Decoder</h1>
+          <p class="brand-subtitle">Salon Floor Edition</p>
+        </div>
+        <div class="header-meta">
+          <span class="status-chip"><span class="status-dot"></span>Offline Ready</span>
+          <span class="status-chip">7 Floor Tools</span>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Salon Reference Sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="decoder">
+          <span class="tab-num">1</span> Decoder &amp; Card
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="cocktails">
+          <span class="tab-num">2</span> 30 Cocktails
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="terms">
+          <span class="tab-num">3</span> Client Terms
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="redcare">
+          <span class="tab-num">4</span> Red Care &amp; Masks
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="rescue">
+          <span class="tab-num">5</span> Backwash Rescue
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
+          <span class="tab-num">6</span> Pro Floor Guide
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="calc">
+          <span class="tab-num">7</span> Developers &amp; Calc
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ======================================================= -->
+    <!-- TAB 1: DECODER & SHADE CARD (Unified Default Screen)    -->
+    <!-- ======================================================= -->
+    <section id="tab-decoder" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> Live Shade Code Decoder</h2>
+        <p class="section-sub">Type any Majirel code or tap a swatch below to decode instantly.</p>
+      </div>
+
+      <div class="decoder-top-grid">
+        <!-- Input + Controls Column -->
+        <div class="card">
+          <label for="shadeInput" style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted); margin-bottom:6px;">
+            Enter Shade Code (1 – 10.xx)
+          </label>
+          <div class="code-input-row">
+            <input id="shadeInput" type="text" class="input-box code-input" value="7.35" placeholder="e.g. 7.35" autocomplete="off" inputmode="decimal" maxlength="7" />
+            <button id="decodeBtn" class="btn" type="button">Decode</button>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-subtle);">Quick Examples</div>
+            <div class="example-pills" id="examplePills">
+              <button type="button" class="example-pill" data-code="4.35">4.35</button>
+              <button type="button" class="example-pill" data-code="6.34">6.34</button>
+              <button type="button" class="example-pill" data-code="7.13">7.13</button>
+              <button type="button" class="example-pill active" data-code="7.35">7.35</button>
+              <button type="button" class="example-pill" data-code="8.31">8.31</button>
+              <button type="button" class="example-pill" data-code="9.02">9.02</button>
+              <button type="button" class="example-pill" data-code="6.1">6.1</button>
+              <button type="button" class="example-pill" data-code="5.20">5.20</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-subtle); margin-bottom:6px;">
+              Lighting Context
+            </div>
+            <div class="lighting-toggle" role="group" aria-label="Lighting toggle">
+              <button type="button" class="lighting-btn active" data-light="daylight">☀ Daylight (5000K)</button>
+              <button type="button" class="lighting-btn" data-light="warm">💡 Warm Salon (3000K)</button>
+            </div>
+            <p id="lightingNote" class="lighting-note">
+              <span>Neutral 5000K check: True reflection dikhta hai — final tone verify karne ke liye best light.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Breakdown Display Column -->
+        <div class="card" id="decoderResultCard">
+          <div id="decoderResult"></div>
+        </div>
+      </div>
+
+      <!-- Unified Clickable Shade Card Grid -->
+      <div class="section-head" style="margin-top:24px;">
+        <h2 class="section-title"><span class="sec-index">02</span> Clickable Majirel Shade Card</h2>
+        <p class="section-sub">Tap any shade to load it straight into the decoder above.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="shadeFamilyFilters">
+          <button type="button" class="filter-pill active" data-family="all">All Shades</button>
+          <button type="button" class="filter-pill" data-family="naturals">Naturals (.0)</button>
+          <button type="button" class="filter-pill" data-family="cool">Ash &amp; Cool (.1 / .2)</button>
+          <button type="button" class="filter-pill" data-family="gold">Gold &amp; Beige (.3 / .13 / .31)</button>
+          <button type="button" class="filter-pill" data-family="copper">Copper &amp; Golden Warm (.4 / .34 / .35)</button>
+          <button type="button" class="filter-pill" data-family="red">Mahogany, Red &amp; Plum (.5 / .6 / .20)</button>
+        </div>
+      </div>
+
+      <div id="shadeCardContainer"></div>
+
+      <div class="disclaimer-bar">
+        <strong>Verification Disclaimer:</strong> Screen colors approximate hair tone and vary by device brightness, display calibration, and lighting. Actual result hamesha client ke base level, underlying pigment, aur porosity pe depend karta hai — final confirmation physical L'Oréal Majirel shade card se hi karein.
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: 30 SALON COCKTAILS                               -->
+    <!-- ======================================================= -->
+    <section id="tab-cocktails" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> Quick Salon Rules (Before You Mix)</h2>
+        <p class="section-sub">30 multi-brand formulas across Wella, L'Oréal &amp; Schwarzkopf.</p>
+      </div>
+
+      <div class="rules-banner">
+        <div class="rule-mini">
+          <strong>Pastels / Silver</strong>
+          <span>Typically require <b>Level 9–10 (pale yellow)</b> base for a clean tone. Yellow tone raha to silver green/muddy ban jayega.</span>
+        </div>
+        <div class="rule-mini">
+          <strong>Porosity Check First</strong>
+          <span>Always check porosity before applying low developers (<b>1.9%, 6 Vol, 9 Vol, or 10 Vol</b>). Dry ends ko water mist se balance karo.</span>
+        </div>
+        <div class="rule-mini">
+          <strong>Dark Fashion Shades</strong>
+          <span>Apply on <b>Level 5–6 or direct virgin dark hair</b> depending on desired vibrancy. Pre-lighten only if neon/bright tone chahiye.</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="cocktailBrandFilters">
+          <button type="button" class="filter-pill active" data-brand="all">All (30)</button>
+          <button type="button" class="filter-pill" data-brand="Wella">Wella (10)</button>
+          <button type="button" class="filter-pill" data-brand="L'Oréal">L'Oréal (10)</button>
+          <button type="button" class="filter-pill" data-brand="Schwarzkopf">Schwarzkopf (10)</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="cocktailSearch" type="text" class="input-box" placeholder="Search cocktail, shade code, lift or finish…" autocomplete="off" />
+          <button type="button" id="cocktailSearchClear" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--ink-muted);">
+        <span id="cocktailCount">Showing 30 of 30 cocktails</span>
+        <span>Tap <b>Copy Formula</b> for quick bowl note</span>
+      </div>
+
+      <div class="grid-2" id="cocktailGrid"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: CLIENT TERMS & REFERENCE                         -->
+    <!-- ======================================================= -->
+    <section id="tab-terms" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> Client Terms → Majirel Codes</h2>
+        <p class="section-sub">Tap any shade code chip to inspect its full breakdown in Tab 1.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="termSearch" type="text" class="input-box" placeholder="Search client word: chocolate, caramel, hazel, burgundy…" autocomplete="off" />
+          <button type="button" id="termSearchClear" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+        <span id="termCount" class="pill pill-outline">13 Terms</span>
+      </div>
+
+      <div class="grid-3" id="termGrid"></div>
+
+      <div class="section-head" style="margin-top:22px;">
+        <h2 class="section-title"><span class="sec-index">02</span> Quick Undertone Neutralization Cheat Sheet</h2>
+        <p class="section-sub">Color wheel opposite = cancel unwanted brassiness.</p>
+      </div>
+
+      <div class="neutralize-strip">
+        <div class="neut-item">
+          <span class="neut-pair"><span class="b-dot" style="background:#C0392B;"></span> Red (Lvl 1–5)</span>
+          <span>↔</span>
+          <span class="neut-pair"><span class="b-dot" style="background:#4B7A57;"></span> Green / Matte (.7)</span>
+        </div>
+        <div class="neut-item">
+          <span class="neut-pair"><span class="b-dot" style="background:#D97724;"></span> Orange (Lvl 6–7)</span>
+          <span>↔</span>
+          <span class="neut-pair"><span class="b-dot" style="background:#3B6092;"></span> Blue / Ash (.1)</span>
+        </div>
+        <div class="neut-item">
+          <span class="neut-pair"><span class="b-dot" style="background:#D8B442;"></span> Yellow (Lvl 8–10)</span>
+          <span>↔</span>
+          <span class="neut-pair"><span class="b-dot" style="background:#6F5392;"></span> Violet / Pearl (.2)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: RED CARE & PIGMENT MASKS                         -->
+    <!-- ======================================================= -->
+    <section id="tab-redcare" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> 6 Point-to-Point Red Anti-Fade Rules</h2>
+        <p class="section-sub">Practical Hinglish rules so reds stay rich &amp; glossy longer.</p>
+      </div>
+
+      <div class="grid-2" id="redRulesGrid"></div>
+
+      <div class="section-head" style="margin-top:22px;">
+        <h2 class="section-title"><span class="sec-index">02</span> Red Booster Guidance (15% – 25%)</h2>
+        <p class="section-sub">Use boosters to add punch &amp; slow down washout on faded lengths.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong style="font-size:14.5px;">Standard Floor Ratio: 15% – 25% Booster</strong>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">
+              Total colour bowl mein base shade ke saath sirf <b>15% se 25%</b> booster add karo. Zyada booster dene se tone unnatural dark/neon ho sakta hai.
+            </div>
+          </div>
+          <span class="pill pill-dark mono" id="boosterPctLabel">20% Booster</span>
+        </div>
+
+        <div class="booster-bar">
+          <div id="boosterBaseSeg" class="ratio-seg" style="width:80%; background:#5E2424; color:#FFFFFF;">80% Base Shade</div>
+          <div id="boosterMixSeg" class="ratio-seg" style="width:20%; background:#B83232; color:#FFFFFF;">20% Booster</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="b-box">
+            <div class="b-label">L'Oréal Professionnel</div>
+            <div class="b-val">Mix Red</div>
+            <div class="b-desc">Majirel / Majirouge red punch ke liye. Total color weight ke hisaab se developer match karein.</div>
+          </div>
+          <div class="b-box">
+            <div class="b-label">Schwarzkopf Professional</div>
+            <div class="b-val">Igora Royal 0-88</div>
+            <div class="b-desc">Red Concentrate booster — strong vibrant red boost on Level 5–7 bases.</div>
+          </div>
+          <div class="b-box">
+            <div class="b-label">Wella Professionals</div>
+            <div class="b-val">0/45 Special Mix</div>
+            <div class="b-desc">Red-Mahogany mix tone — fiery copper-red aur ruby depth dono mein reliable.</div>
+          </div>
+        </div>
+
+        <div class="booster-calc-row">
+          <label style="font-size:12px; font-weight:700;">Quick Bowl Check:</label>
+          <input id="boosterTotalWeight" type="number" class="input-box mono" value="50" min="10" max="200" step="5" style="width:84px; padding:6px 8px; text-align:center;" />
+          <span style="font-size:12px; color:var(--ink-muted);">g total colour</span>
+          <input id="boosterSlider" type="range" class="booster-slider" min="15" max="25" value="20" step="1" />
+          <span id="boosterOutput" class="pill mono" style="font-size:12px;">Base: 40g + Booster: 10g</span>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:22px;">
+        <h2 class="section-title"><span class="sec-index">03</span> Color-Depositing Pigment Masks</h2>
+        <p class="section-sub">Retail &amp; backwash maintenance across 4 salon brands.</p>
+      </div>
+
+      <div class="grid-2" id="masksGrid"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 5: BACKWASH RESCUE (5–7 MIN EXPRESS FIX)            -->
+    <!-- ======================================================= -->
+    <section id="tab-rescue" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> Express Backwash Rescue Scenario</h2>
+        <p class="section-sub">When Level 8 toner grabs dull, greenish or muddy.</p>
+      </div>
+
+      <div class="scenario-banner">
+        <div>
+          <span class="pill pill-warn" style="margin-bottom:6px;">Real Salon Floor Case</span>
+          <h3 style="margin:0 0 4px; font-size:16px; font-weight:800;">Level 8 (8.31 + Extra Color Cutter) → Dull / Muddy</h3>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-muted); line-height:1.5;">
+            <b>Kya hua?</b> Extra ash/blue color cutter + porous Level 8 ends ki wajah se <span class="mono">8.31</span> over-deposit ho gaya — hair flat, greyish-green ya muddy lag raha hai. Panic mat karo, harsh re-bleach ki zaroorat nahi! Niche diye <b>5–7 min express option</b> se balance wapas lao.
+          </p>
+        </div>
+        <div class="ba-wrap">
+          <div class="ba-box">
+            <div class="ba-swatch hair-swatch" style="background: linear-gradient(125deg, #6E6D5F 0%, #7C7B6A 48%, #59584C 100%);"></div>
+            <div class="ba-label">Before</div>
+            <div class="ba-sub">Dull / Muddy Lvl 8</div>
+          </div>
+          <span style="font-size:18px; font-weight:700; color:var(--ink-subtle);">→</span>
+          <div class="ba-box">
+            <div class="ba-swatch hair-swatch" style="background: linear-gradient(125deg, #B5956A 0%, #CBB086 48%, #9D7D54 100%);"></div>
+            <div class="ba-label">After Rescue</div>
+            <div class="ba-sub">Clean Warm Lvl 8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Built-In Express Timer -->
+      <div class="card timer-card" id="timerCard">
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="pill" id="timerContextPill">Selected: Gentle Clarifying Wash</span>
+          <span id="timerStatusBadge" class="pill pill-outline">Ready</span>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">05:00</div>
+
+        <div class="timer-progress">
+          <div class="timer-progress-fill" id="timerProgressFill"></div>
+        </div>
+
+        <div class="filter-row" style="justify-content:center; margin-bottom:12px;">
+          <button type="button" class="filter-pill timer-preset" data-min="3">3 min</button>
+          <button type="button" class="filter-pill timer-preset active" data-min="5">5 min</button>
+          <button type="button" class="filter-pill timer-preset" data-min="7">7 min</button>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn" id="timerStartPause">▶ Start Timer</button>
+          <button type="button" class="btn btn-secondary" id="timerReset">↺ Reset</button>
+          <button type="button" class="btn btn-ghost" id="timerTestBeep">🔔 Test Beep</button>
+          <button type="button" class="btn" id="timerStopAlert" style="display:none; background:var(--err-ink); border-color:var(--err-ink);">Stop Alert</button>
+        </div>
+
+        <p id="timerAlertBanner" style="display:none; margin:12px 0 0; font-size:13px; font-weight:700; color:var(--err-ink);">
+          ⏰ Time Complete! Check hair strand &amp; rinse immediately at backwash.
+        </p>
+      </div>
+
+      <div class="section-head" style="margin-top:20px;">
+        <h2 class="section-title"><span class="sec-index">02</span> 3-Option Rescue Selector</h2>
+        <p class="section-sub">Pick mildest option first. One tap sets &amp; starts the timer.</p>
+      </div>
+
+      <div class="grid-3" id="rescueOptionsGrid"></div>
+
+      <div class="card-soft" style="margin-top:14px;">
+        <div style="display:flex; gap:10px; align-items:flex-start;">
+          <span class="pill pill-dark" style="flex-shrink:0;">PRO TIP</span>
+          <div style="font-size:12.5px; color:var(--ink); line-height:1.5;">
+            <strong>Next Time Muddy Tone Kaise Rokein?</strong>
+            Level 8 pe <b>8.31</b> lagane se pehle base check karo — agar pure pale yellow/clean yellow hai aur ends over-porous hain, to <b>extra ash/blue color cutter skip karo</b>. Pehle water mist se porosity equalize karo, wet hair pe apply karo, aur <b>har 2 minute visual check</b> karte raho!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 6: PRO FLOOR GUIDE                                  -->
+    <!-- ======================================================= -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> 3 Back-of-Head Sectioning Diagrams</h2>
+        <p class="section-sub">Clean visual guide for foil placement &amp; coverage.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- SVG 1: Horizontal -->
+        <div class="card svg-card">
+          <div class="head-svg-wrap">
+            <svg viewBox="0 0 180 200" aria-label="Horizontal sectioning back-of-head diagram">
+              <!-- Shoulders & Neck -->
+              <path d="M40 168 C42 142 65 134 74 130 L74 114 L106 114 L106 130 C115 134 138 142 140 168" fill="#EBE5DC" stroke="#1C1B19" stroke-width="2" stroke-linecap="round"/>
+              <!-- Ears -->
+              <ellipse cx="42" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <ellipse cx="138" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <!-- Back of head silhouette -->
+              <path d="M46 72 C46 32 66 18 90 18 C114 18 134 32 134 72 C134 106 116 124 90 124 C64 124 46 106 46 72 Z" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2.2"/>
+              <!-- Center nape guide -->
+              <line x1="90" y1="22" x2="90" y2="122" stroke="#D5CEC5" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <!-- Horizontal parting lines -->
+              <line x1="50" y1="48" x2="130" y2="48" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="48" y1="70" x2="132" y2="70" stroke="#1C1B19" stroke-width="2.2"/>
+              <line x1="52" y1="92" x2="128" y2="92" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="60" y1="110" x2="120" y2="110" stroke="#1C1B19" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <!-- Arrow Left to Right -->
+              <path d="M62 63 L118 63" stroke="#8C5230" stroke-width="2" stroke-linecap="round"/>
+              <path d="M111 58 L118 63 L111 68" fill="none" stroke="#8C5230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="90" y="189" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#1C1B19">LEFT → RIGHT</text>
+            </svg>
+          </div>
+          <span class="pill pill-dark">Horizontal</span>
+          <div style="font-size:13px; font-weight:700;">Solid Global / Root Coverage</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Heavy deposit, solid band colour &amp; grey root touch-up ke liye best — zero gaps.</div>
+        </div>
+
+        <!-- SVG 2: Vertical -->
+        <div class="card svg-card">
+          <div class="head-svg-wrap">
+            <svg viewBox="0 0 180 200" aria-label="Vertical sectioning back-of-head diagram">
+              <path d="M40 168 C42 142 65 134 74 130 L74 114 L106 114 L106 130 C115 134 138 142 140 168" fill="#EBE5DC" stroke="#1C1B19" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="42" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <ellipse cx="138" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <path d="M46 72 C46 32 66 18 90 18 C114 18 134 32 134 72 C134 106 116 124 90 124 C64 124 46 106 46 72 Z" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2.2"/>
+              <!-- Vertical parting lines -->
+              <line x1="62" y1="36" x2="62" y2="112" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="76" y1="24" x2="76" y2="120" stroke="#1C1B19" stroke-width="2.2"/>
+              <line x1="90" y1="20" x2="90" y2="122" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="104" y1="24" x2="104" y2="120" stroke="#1C1B19" stroke-width="2.2"/>
+              <line x1="118" y1="36" x2="118" y2="112" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <!-- Arrow Top to Bottom -->
+              <path d="M97 38 L97 104" stroke="#8C5230" stroke-width="2" stroke-linecap="round"/>
+              <path d="M92 97 L97 104 L102 97" fill="none" stroke="#8C5230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="90" y="189" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#1C1B19">TOP → BOTTOM</text>
+            </svg>
+          </div>
+          <span class="pill pill-dark">Vertical</span>
+          <div style="font-size:13px; font-weight:700;">Soft Diffused Highlights</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Natural ribbon dimension deta hai — grow-out soft rehta hai, sharp lines nahi dikhti.</div>
+        </div>
+
+        <!-- SVG 3: Diagonal -->
+        <div class="card svg-card">
+          <div class="head-svg-wrap">
+            <svg viewBox="0 0 180 200" aria-label="Diagonal sectioning back-of-head diagram">
+              <path d="M40 168 C42 142 65 134 74 130 L74 114 L106 114 L106 130 C115 134 138 142 140 168" fill="#EBE5DC" stroke="#1C1B19" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="42" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <ellipse cx="138" cy="76" rx="6" ry="12" fill="#F9F6F1" stroke="#1C1B19" stroke-width="1.8"/>
+              <path d="M46 72 C46 32 66 18 90 18 C114 18 134 32 134 72 C134 106 116 124 90 124 C64 124 46 106 46 72 Z" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2.2"/>
+              <!-- Center guide -->
+              <line x1="90" y1="22" x2="90" y2="122" stroke="#D5CEC5" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <!-- Diagonal parting lines (V / Back chevron) -->
+              <line x1="56" y1="42" x2="90" y2="62" stroke="#1C1B19" stroke-width="2.2"/>
+              <line x1="124" y1="42" x2="90" y2="62" stroke="#1C1B19" stroke-width="2.2"/>
+              <line x1="49" y1="64" x2="90" y2="88" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="131" y1="64" x2="90" y2="88" stroke="#1C1B19" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="55" y1="89" x2="90" y2="110" stroke="#1C1B19" stroke-width="2"/>
+              <line x1="125" y1="89" x2="90" y2="110" stroke="#1C1B19" stroke-width="2"/>
+              <!-- Slanted arrow -->
+              <path d="M56 54 L82 69" stroke="#8C5230" stroke-width="2" stroke-linecap="round"/>
+              <path d="M74 69 L82 69 L79 61" fill="none" stroke="#8C5230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="90" y="189" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#1C1B19">SLANTED ANGLE</text>
+            </svg>
+          </div>
+          <span class="pill pill-dark">Diagonal</span>
+          <div style="font-size:13px; font-weight:700;">Seamless Balayage / Foilayage</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Face-framing aur soft blended movement ke liye — harsh foil lines gayab.</div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:22px;">
+        <h2 class="section-title"><span class="sec-index">02</span> Interactive SOP Checklist</h2>
+        <p class="section-sub">Tick items as you work. Progress stays saved on this device.</p>
+      </div>
+
+      <div class="card">
+        <div class="sop-progress-wrap">
+          <div class="sop-bar"><div class="sop-bar-fill" id="sopProgressFill"></div></div>
+          <span id="sopProgressText" class="pill mono">0 / 11 Done</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="sopResetBtn">Reset All</button>
+        </div>
+
+        <div class="filter-row" id="sopCategoryFilters">
+          <button type="button" class="filter-pill active" data-cat="all">All (11)</button>
+          <button type="button" class="filter-pill" data-cat="Pre-Lightening">Pre-Lightening</button>
+          <button type="button" class="filter-pill" data-cat="Balayage & Blending">Balayage &amp; Blending</button>
+          <button type="button" class="filter-pill" data-cat="Global & Deposit">Global &amp; Deposit</button>
+          <button type="button" class="filter-pill" data-cat="Finish & Presentation">Finish &amp; Presentation</button>
+        </div>
+
+        <div id="sopChecklistContainer" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 7: DEVELOPERS & MIX CALCULATOR                      -->
+    <!-- ======================================================= -->
+    <section id="tab-calc" class="tab-panel" role="tabpanel">
+      <!-- 12.5 Vol Hinglish Rule Box -->
+      <div class="rule-125">
+        <div class="rule-125-head">
+          <h3>"12.5 Vol (3.75%) Kya Hai?" — Simple Salon Rule</h3>
+          <span class="pill pill-dark">Deposit-Only · Zero Lift</span>
+        </div>
+        <p style="margin:0; font-size:13px; color:var(--ink); line-height:1.5;">
+          <b>Core Rule:</b> 12.5 Vol (3.75%) baal ko bilkul <b>lift (lighten) nahi karta</b> — iska kaam sirf pigment ko hair ke andar <b>smoothly deposit &amp; lock</b> karna hai, damage minimum rakh ke.
+        </p>
+
+        <div class="rule-125-grid">
+          <div class="rule-125-item">
+            <strong>1. Light-to-Dark (No Fast Fade)</strong>
+            <span>Pre-lightened ya faded blonde ko darker shade dena ho to 20 Vol ke bajaye 12.5 Vol se colour zyada tikta hai.</span>
+          </div>
+          <div class="rule-125-item">
+            <strong>2. Post-Bleach Deposit / Toning</strong>
+            <span>Agar Dia Light shelf pe na ho, to gentle toning/deposit ke liye Majirel + 12.5 Vol safer option hai.</span>
+          </div>
+          <div class="rule-125-item">
+            <strong>3. Mid-Lengths &amp; Ends Refresh</strong>
+            <span>Roots pe 20 Vol, par pehle se coloured lengths &amp; ends ko revive karne ke liye sirf 12.5 Vol lagao.</span>
+          </div>
+        </div>
+
+        <div class="card-soft" style="padding:10px 12px; font-size:12px;">
+          <b>Indian Salon Floor Tip:</b> Agar <b>12.5 Vol stock mein na ho</b>, to best option hai <b>Diactivateur 6 Vol / 9 Vol with Dia Light</b> use karo — ya sirf lengths/ends deposit refresh ke liye 20 Vol ko thode water se halka soften kar lo (<i>strictly deposit-only refresh ke liye; grey coverage ya lifting ke liye kabhi dilute mat karo</i>).
+        </div>
+      </div>
+
+      <!-- 4 Oxydant Decision Cards -->
+      <div class="section-head">
+        <h2 class="section-title"><span class="sec-index">01</span> 4 Oxydant Decision Cards</h2>
+        <p class="section-sub">Fast pick rule: lift power, kab use karein &amp; kab avoid karein.</p>
+      </div>
+
+      <div class="grid-4" id="oxydantCardsGrid"></div>
+
+      <!-- Multi-Brand Mixing Ratio Calculator -->
+      <div class="section-head" style="margin-top:24px;">
+        <h2 class="section-title"><span class="sec-index">02</span> Multi-Brand Mixing Ratio Calculator</h2>
+        <p class="section-sub">17 clickable presets across L'Oréal, Schwarzkopf &amp; Wella.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="calcBrandFilters">
+          <button type="button" class="filter-pill active" data-brand="all">All (17)</button>
+          <button type="button" class="filter-pill" data-brand="L'Oréal">L'Oréal (7)</button>
+          <button type="button" class="filter-pill" data-brand="Schwarzkopf">Schwarzkopf (5)</button>
+          <button type="button" class="filter-pill" data-brand="Wella">Wella (5)</button>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Preset Picker -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13.5px;">Select Product Preset</strong>
+            <span id="presetCount" class="pill pill-outline">17 Presets</span>
+          </div>
+          <div class="preset-grid" id="calcPresetGrid"></div>
+        </div>
+
+        <!-- Live Bowl Calculator -->
+        <div class="card" id="calcOutputCard">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span id="calcActiveBrand" class="pill" style="margin-bottom:4px;">L'Oréal</span>
+              <h3 id="calcActiveName" style="margin:0; font-size:16px; font-weight:800;">Majirel / Majirouge / Cool Cover</h3>
+            </div>
+            <span id="calcActiveRatioBadge" class="pill pill-dark mono">1:1.5</span>
+          </div>
+
+          <div id="calcRatioToggleWrap" style="margin-top:10px; display:none;">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-subtle); margin-bottom:5px;">
+              Choose Ratio Option
+            </div>
+            <div class="filter-row" id="calcRatioToggles"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label for="calcWeightInput" style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted); margin-bottom:5px;">
+              Colour Cream / Powder Weight (g)
+            </label>
+            <input id="calcWeightInput" type="number" class="input-box mono" value="30" min="1" max="500" step="1" style="font-size:20px; font-weight:700; text-align:center;" />
+            <div class="quick-weights" id="calcQuickWeights">
+              <button type="button" class="filter-pill" data-g="15">15g</button>
+              <button type="button" class="filter-pill" data-g="20">20g</button>
+              <button type="button" class="filter-pill active" data-g="30">30g</button>
+              <button type="button" class="filter-pill" data-g="45">45g</button>
+              <button type="button" class="filter-pill" data-g="50">50g</button>
+              <button type="button" class="filter-pill" data-g="60">60g</button>
+              <button type="button" class="filter-pill" data-g="90">90g</button>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-tile">
+              <div class="result-num" id="calcOutColor">30g</div>
+              <div class="result-lbl">Color / Powder</div>
+            </div>
+            <div class="result-tile">
+              <div class="result-num" id="calcOutDev">45ml</div>
+              <div class="result-lbl">Developer</div>
+            </div>
+            <div class="result-tile total">
+              <div class="result-num" id="calcOutTotal">75g</div>
+              <div class="result-lbl">Total Bowl</div>
+            </div>
+          </div>
+
+          <div id="calcActiveMeta" class="b-box" style="margin-bottom:10px; font-size:12px;"></div>
+
+          <button type="button" class="btn" id="calcCopyBtn" style="width:100%;">Copy Mix Formula</button>
+        </div>
+      </div>
+
+      <!-- Master Reference Table -->
+      <div class="section-head" style="margin-top:24px;">
+        <h2 class="section-title"><span class="sec-index">03</span> Complete Master Reference Table</h2>
+        <p class="section-sub">Click any row to load that product straight into the calculator.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Product</th>
+              <th>Mix Ratio</th>
+              <th>Category</th>
+              <th>Developer Options</th>
+              <th>Salon Floor Note</th>
+            </tr>
+          </thead>
+          <tbody id="masterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      L'Oréal Majirel Shade Code Decoder · Salon Floor Edition — Single-file offline stylist reference. Always verify final shades on physical brand shade charts and perform strand/porosity checks.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================
+         1. CORE DATA DEFINITIONS
+         ======================================================= */
+
+      // L'Oréal Base Depth Levels 1-10
+      const LEVELS = {
+        1:  { name: 'Black',             up: 'Deep Dark Red',      hex: '#191817', tip: 'Rich natural black. Direct fashion black / blue-black base.' },
+        2:  { name: 'Very Dark Brown',   up: 'Dark Red',           hex: '#28221E', tip: 'Deepest brown-black. Careful lift — red pulls fast.' },
+        3:  { name: 'Dark Brown',        up: 'Red',                hex: '#3A2E26', tip: 'Classic Indian dark brown. Expect strong red undertone on lift.' },
+        4:  { name: 'Brown',             up: 'Red-Orange',         hex: '#4E3B2E', tip: 'Natural chocolate/brown depth. 20 Vol lifts warm red-orange.' },
+        5:  { name: 'Light Brown',       up: 'Red-Orange / Copper',hex: '#674E3A', tip: 'Great base for rich browns, plum, burgundy & mocha.' },
+        6:  { name: 'Dark Blonde',       up: 'Orange',             hex: '#806247', tip: 'Strong orange undertone. Cool results ke liye .1 / blue needed.' },
+        7:  { name: 'Blonde',            up: 'Orange-Yellow',      hex: '#9A7856', tip: 'Caramel / copper sweet spot. Red color ke liye ideal max lift.' },
+        8:  { name: 'Light Blonde',      up: 'Yellow',             hex: '#B8976B', tip: 'Yellow exposed. Watch ash cutters carefully — muddy risk.' },
+        9:  { name: 'Very Light Blonde', up: 'Pale Yellow',        hex: '#D2B888', tip: 'Honey, champagne & clean beige toning base.' },
+        10: { name: 'Lightest Blonde',   up: 'Lightest Pale Yellow',hex: '#E4D2A9', tip: 'Inside of banana peel — clean base for icy platinum & pastels.' }
+      };
+
+      // L'Oréal Majirel Reflect System (.0 - .8)
+      const REFLECTS = {
+        0: { name: 'Natural',         hinglish: 'Pure / Neutral coverage',           temp: 'Neutral', pigment: '#7D746A', rgb: [125, 116, 106], neutralizes: 'Balanced base (no shift)' },
+        1: { name: 'Ash',             hinglish: 'Blue-grey cool tone',               temp: 'Cool',    pigment: '#5C738A', rgb: [92, 115, 138],  neutralizes: 'Neutralizes Orange brass' },
+        2: { name: 'Iridescent',      hinglish: 'Violet / Pearl cool shine',         temp: 'Cool',    pigment: '#7F6896', rgb: [127, 104, 150], neutralizes: 'Neutralizes Yellow cast' },
+        3: { name: 'Golden',          hinglish: 'Warm yellow / sunlit honey',        temp: 'Warm',    pigment: '#C79B3B', rgb: [199, 155, 59],  neutralizes: 'Adds warmth / prevents drab' },
+        4: { name: 'Copper',          hinglish: 'Bright orange warmth',              temp: 'Warm',    pigment: '#C96A2E', rgb: [201, 106, 46],  neutralizes: 'Adds fiery glow & depth' },
+        5: { name: 'Mahogany',        hinglish: 'Red-violet rich warm brown',        temp: 'Warm',    pigment: '#8D3D4A', rgb: [141, 61, 74],   neutralizes: 'Rich chocolate/rose warmth' },
+        6: { name: 'Red',             hinglish: 'Bold true red pigment',             temp: 'Warm',    pigment: '#B43330', rgb: [180, 51, 48],   neutralizes: 'Cancels flat green cast' },
+        7: { name: 'Matte / Green',   hinglish: 'Soft green cool anti-red',          temp: 'Cool',    pigment: '#517B5C', rgb: [81, 123, 92],   neutralizes: 'Neutralizes Red undertones' },
+        8: { name: 'Mocha',           hinglish: 'Blue-violet chocolate-cool depth',  temp: 'Cool',    pigment: '#6B564A', rgb: [107, 86, 74],   neutralizes: 'Controls excess warmth cleanly' }
+      };
+
+      // Curated Authentic Majirel Shade Card Grid Data
+      const SHADE_CARD = [
+        // Naturals
+        { code: '1',    name: 'Black',             family: 'naturals', hex: '#181716' },
+        { code: '3',    name: 'Dark Brown',        family: 'naturals', hex: '#342922' },
+        { code: '4',    name: 'Brown',             family: 'naturals', hex: '#4B392D' },
+        { code: '5',    name: 'Light Brown',       family: 'naturals', hex: '#634B39' },
+        { code: '6',    name: 'Dark Blonde',       family: 'naturals', hex: '#7D6147' },
+        { code: '7',    name: 'Blonde',            family: 'naturals', hex: '#987A59' },
+        { code: '8',    name: 'Light Blonde',      family: 'naturals', hex: '#B4966E' },
+        { code: '9',    name: 'Very Light Blonde', family: 'naturals', hex: '#CEB68B' },
+        { code: '10',   name: 'Lightest Blonde',   family: 'naturals', hex: '#E1CEA4' },
+
+        // Ash & Cool (.1 / .2 / .11 / .21 / .02)
+        { code: '5.1',   name: 'Light Ash Brown',     family: 'cool', hex: '#5C4D43' },
+        { code: '5.12',  name: 'Cool Frosted Brown',  family: 'cool', hex: '#5D4C4A' },
+        { code: '6.1',   name: 'Dark Ash Blonde',     family: 'cool', hex: '#726356' },
+        { code: '6.11',  name: 'Deep Ash Dark Blonde',family: 'cool', hex: '#675D53' },
+        { code: '7.1',   name: 'Ash Blonde',          family: 'cool', hex: '#8A7B6A' },
+        { code: '7.11',  name: 'Deep Ash Blonde',     family: 'cool', hex: '#7E7265' },
+        { code: '8.1',   name: 'Light Ash Blonde',    family: 'cool', hex: '#A5957E' },
+        { code: '8.11',  name: 'Deep Light Ash',      family: 'cool', hex: '#998C78' },
+        { code: '8.2',   name: 'Light Pearl Blonde',  family: 'cool', hex: '#B29B92' },
+        { code: '9.02',  name: 'Soft Pearl Blonde',   family: 'cool', hex: '#CFC0AA' },
+        { code: '9.1',   name: 'Very Light Ash',      family: 'cool', hex: '#C0B49F' },
+        { code: '9.11',  name: 'Deep Very Light Ash', family: 'cool', hex: '#B3AA99' },
+        { code: '9.12',  name: 'Icy Pearlescent',     family: 'cool', hex: '#C6B9B0' },
+        { code: '9.21',  name: 'Soft Iridescent Ash', family: 'cool', hex: '#CBBBAE' },
+        { code: '10.1',  name: 'Lightest Ash Blonde', family: 'cool', hex: '#D3C9B6' },
+        { code: '10.12', name: 'Icy Pearl Platinum',  family: 'cool', hex: '#D8CFC4' },
+        { code: '10.21', name: 'Pearl Ash Platinum',  family: 'cool', hex: '#DBD0C7' },
+
+        // Gold & Beige (.3 / .13 / .31 / .23 / .32)
+        { code: '5.3',   name: 'Light Golden Brown',  family: 'gold', hex: '#6E4E2D' },
+        { code: '5.32',  name: 'Golden Pearl Brown',  family: 'gold', hex: '#6A4C36' },
+        { code: '6.13',  name: 'Cool Beige Dark Bl.', family: 'gold', hex: '#7D664B' },
+        { code: '6.23',  name: 'Pearl Beige Brown',   family: 'gold', hex: '#7E614A' },
+        { code: '6.3',   name: 'Dark Golden Blonde',  family: 'gold', hex: '#8A6639' },
+        { code: '6.32',  name: 'Caramel Pearl',       family: 'gold', hex: '#856241' },
+        { code: '7.13',  name: 'Ash Golden Blonde',   family: 'gold', hex: '#997E5B' },
+        { code: '7.23',  name: 'Beige Pearl Blonde',  family: 'gold', hex: '#9C7F60' },
+        { code: '7.3',   name: 'Golden Blonde',       family: 'gold', hex: '#A88043' },
+        { code: '7.31',  name: 'Golden Ash Blonde',   family: 'gold', hex: '#9E7F52' },
+        { code: '8.13',  name: 'Beige Ash Blonde',    family: 'gold', hex: '#B49A74' },
+        { code: '8.3',   name: 'Light Golden Blonde', family: 'gold', hex: '#C19A56' },
+        { code: '8.31',  name: 'Light Beige Gold',    family: 'gold', hex: '#B59666' },
+        { code: '9.13',  name: 'Champagne Beige',     family: 'gold', hex: '#CBB48E' },
+        { code: '9.3',   name: 'Very Light Gold',     family: 'gold', hex: '#D6B676' },
+        { code: '9.31',  name: 'Champagne Honey',     family: 'gold', hex: '#CCB181' },
+        { code: '10.13', name: 'Soft Sand Blonde',    family: 'gold', hex: '#DCD0B2' },
+
+        // Copper & Golden Warm (.4 / .34 / .35 / .43)
+        { code: '4.35',  name: 'Rich Chocolate',      family: 'copper', hex: '#523426' },
+        { code: '5.35',  name: 'Light Golden Mahog.', family: 'copper', hex: '#69402D' },
+        { code: '6.34',  name: 'Cinnamon Amber',      family: 'copper', hex: '#8B512D' },
+        { code: '6.35',  name: 'Chestnut Caramel',    family: 'copper', hex: '#834B30' },
+        { code: '6.4',   name: 'Dark Copper Blonde',  family: 'copper', hex: '#914B28' },
+        { code: '7.35',  name: 'Caramel Toffee',      family: 'copper', hex: '#9E6239' },
+        { code: '7.4',   name: 'Copper Blonde',       family: 'copper', hex: '#AC5728' },
+        { code: '7.43',  name: 'Golden Copper',       family: 'copper', hex: '#B26530' },
+        { code: '7.44',  name: 'Deep Intense Copper', family: 'copper', hex: '#B84E21' },
+        { code: '8.34',  name: 'Golden Apricot',      family: 'copper', hex: '#BF8145' },
+
+        // Mahogany, Red & Plum (.5 / .6 / .20 / .26 / .45 / .46)
+        { code: '4.15',  name: 'Ash Mahogany Brown',  family: 'red', hex: '#49312D' },
+        { code: '4.20',  name: 'Deep Plum Brown',     family: 'red', hex: '#452836' },
+        { code: '4.26',  name: 'Velvet Burgundy',     family: 'red', hex: '#4E2332' },
+        { code: '4.45',  name: 'Copper Mahogany Br.', family: 'red', hex: '#592B24' },
+        { code: '4.62',  name: 'Iridescent Red Br.',  family: 'red', hex: '#58222B' },
+        { code: '5.20',  name: 'Light Intense Plum',  family: 'red', hex: '#5A2C40' },
+        { code: '5.25',  name: 'Pearl Mahogany Br.',  family: 'red', hex: '#613439' },
+        { code: '5.5',   name: 'Mahogany Light Br.',  family: 'red', hex: '#683033' },
+        { code: '5.52',  name: 'Deep Cherry Plum',    family: 'red', hex: '#642B39' },
+        { code: '5.62',  name: 'Rich Garnet Red',     family: 'red', hex: '#712630' },
+        { code: '6.45',  name: 'Copper Mahogany',     family: 'red', hex: '#863B2C' },
+        { code: '6.46',  name: 'Fiery Copper Red',    family: 'red', hex: '#943427' },
+        { code: '6.66',  name: 'Intense Carmine Red', family: 'red', hex: '#992427' },
+        { code: '7.45',  name: 'Auburn Mahogany',     family: 'red', hex: '#9C4B32' }
+      ];
+
+      // 30 Exact Multi-Brand Salon Cocktails
+      const COCKTAILS = [
+        // Wella Professionals (10)
+        { brand: 'Wella', name: 'Honey Blonde', formula: '10/38 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm creamy golden-beige blonde', swatch: '#D6B882' },
+        { brand: 'Wella', name: 'Ash Blonde', formula: '10/8 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9–10 (Inside of Banana Peel)', finish: 'Cool smoky icy blonde', swatch: '#C9C4B8' },
+        { brand: 'Wella', name: 'Cotton Candy Silver', formula: '10/1 (20ml) + 0/66 (5ml) + 0/88 (5ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Silver with pastel pink & lavender tint', swatch: '#CFC2CE' },
+        { brand: 'Wella', name: 'Eggplant Purple', formula: '55/66 (20ml) + 0/65 (20ml) + 0/28 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or dark base', finish: 'Deep glossy plum / aubergine', swatch: '#4B243E' },
+        { brand: 'Wella', name: 'Violet Blonde', formula: '10/0 (30ml) + 10/96 (30ml) + 3% / 10 Vol (120ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Soft icy platinum with lilac glow', swatch: '#CFC6D4' },
+        { brand: 'Wella', name: 'Steel Silver', formula: '12/61 (15ml) + 12/81 (15ml) + 3% / 10 Vol (30ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark metallic gunmetal silver', swatch: '#7D8087' },
+        { brand: 'Wella', name: 'Rose Pink', formula: '10/0 (10ml) + 0/65 (10ml) + 0/45 (10ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft pastel blush-pink & rose-gold', swatch: '#DDA3A5' },
+        { brand: 'Wella', name: 'Blue-Black', formula: '22/0 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Jet black with navy-blue sheen', swatch: '#171E2C' },
+        { brand: 'Wella', name: 'Deep Purple', formula: '55/66 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or virgin dark hair', finish: 'Cool dark indigo-violet', swatch: '#35234B' },
+        { brand: 'Wella', name: 'Fiery Copper Red / Auburn', formula: '77/46 (20ml) + 0/43 (20ml) + 0/45 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 6–7 (Orange/Copper)', finish: 'Bright warm copper-red with mahogany shine', swatch: '#A63A24' },
+
+        // L'Oréal Professionnel (10)
+        { brand: "L'Oréal", name: 'Champagne Honey Gloss', formula: 'Dia Light 9.31 (30ml) + 10.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm sunlit champagne honey', swatch: '#D6BE91' },
+        { brand: "L'Oréal", name: 'Icy Pearl Platinum', formula: 'Dia Light 10.12 (35ml) + 10.21 (15ml) + 6 Vol (75ml) (1:1.5)', lift: 'Level 10 (Inside of Banana Peel)', finish: 'Clean icy pearl platinum', swatch: '#DDD6CE' },
+        { brand: "L'Oréal", name: 'Creamy Beige Blonde', formula: 'Dia Light 9.02 (30ml) + 9.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Yellow / Pale Yellow)', finish: 'Soft creamy neutral-beige blonde', swatch: '#CEBFA4' },
+        { brand: "L'Oréal", name: 'Dusty Rose Quartz', formula: 'Dia Light 10.22 (30ml) + 9.02 (15ml) + Red Booster (3g) + 6 Vol (72ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft dusty pastel rose pink', swatch: '#D5A9AB' },
+        { brand: "L'Oréal", name: 'Lavender Lilac Mist', formula: 'Dia Light 10.22 (30ml) + 9.11 (15ml) + Violet Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft lavender lilac pastel blonde', swatch: '#BEB0C8' },
+        { brand: "L'Oréal", name: 'Smoky Titanium Silver', formula: 'Dia Light 9.11 (30ml) + 8.11 (15ml) + Blue Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Cool metallic smoky titanium grey', swatch: '#8A8C8F' },
+        { brand: "L'Oréal", name: 'Rich Caramel Toffee', formula: 'Dia Richesse 7.35 (30ml) + 8.34 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 7 (Yellow-Orange)', finish: 'Rich warm caramel toffee', swatch: '#A66F41' },
+        { brand: "L'Oréal", name: 'Cool Mushroom Brunette', formula: 'Majirel Cool Cover 6.1 (30ml) + 7.11 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 6–7 or virgin base', finish: 'Cool earthy ash mushroom brown', swatch: '#6F665B' },
+        { brand: "L'Oréal", name: 'Velvet Burgundy Plum', formula: 'Majirel 5.20 (30ml) + 4.26 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 5–6 or dark hair', finish: 'Deep velvety burgundy plum', swatch: '#532538' },
+        { brand: "L'Oréal", name: 'Midnight Sapphire Black', formula: 'Majirel 1 (30ml) + Blue Mix (15g) + 20 Vol (67.5ml) (1:1.5)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy blue-black with sapphire sheen', swatch: '#141B2D' },
+
+        // Schwarzkopf Professional (10)
+        { brand: 'Schwarzkopf', name: 'Vanilla Sand Blonde', formula: 'Igora Vibrance 9,5-4 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Gel Activator (50ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Warm creamy vanilla sand blonde', swatch: '#DAC9A8' },
+        { brand: 'Schwarzkopf', name: 'Glacial Steel Ice', formula: 'Igora Vibrance 9,5-1 (30ml) + 9,5-21 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Crisp icy platinum steel blonde', swatch: '#C8CBD0' },
+        { brand: 'Schwarzkopf', name: 'Pastel Strawberry Blush', formula: 'Igora Vibrance 9,5-18 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Pastel strawberry pink & blush blonde', swatch: '#DDB4AC' },
+        { brand: 'Schwarzkopf', name: 'Amethyst Violet Pearl', formula: 'Igora Vibrance 9,5-19 (30ml) + 9,5-98 (15ml) + 1.9% / 6 Vol Activator (45ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Vibrant amethyst violet pearl', swatch: '#A280AD' },
+        { brand: 'Schwarzkopf', name: 'Charcoal Chrome Metallic', formula: 'Igora Royal Silver Whites Slate Grey (30ml) + 0-11 Anti-Yellow (10g) + 3% / 10 Vol (40ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark charcoal chrome metallic grey', swatch: '#585A5E' },
+        { brand: 'Schwarzkopf', name: 'Sunlit Honey Caramel', formula: 'Igora Vibrance 8-46 (30ml) + 9-55 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 8 (Yellow)', finish: 'Warm sunlit honey caramel', swatch: '#C49257' },
+        { brand: 'Schwarzkopf', name: 'Cool Espresso Ash', formula: 'Igora Royal 5-1 (30ml) + 6-12 (20ml) + 0-22 Anti-Orange (5g) + 6% / 20 Vol (55ml) (1:1)', lift: 'Level 5–6 or virgin brown', finish: 'Cool espresso ash brown', swatch: '#534942' },
+        { brand: 'Schwarzkopf', name: 'Copper Sunset Terracotta', formula: 'Igora Royal 7-77 (30ml) + 8-77 (20ml) + 0-77 Copper Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 7 (Orange)', finish: 'Rich terracotta copper sunset', swatch: '#BD5D2F' },
+        { brand: 'Schwarzkopf', name: 'Royal Aubergine Violet', formula: 'Igora Royal 5-99 (30ml) + 4-99 (20ml) + 0-99 Violet Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 5–6 or dark base', finish: 'Deep royal aubergine violet', swatch: '#4B2142' },
+        { brand: 'Schwarzkopf', name: 'Onyx Blue-Black', formula: 'Igora Royal 1-1 (30ml) + 0-22 (10g) + 6% / 20 Vol (40ml) (1:1)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy onyx blue-black finish', swatch: '#1A2029' }
+      ];
+
+      // 13 Exact Client Terms → Majirel Mapping
+      const CLIENT_TERMS = [
+        { term: 'Chocolate',    family: 'Rich Warm Brown',  codes: ['4.35', '5.35', '5.3'],  swatch: '#523426', expect: 'Deep, glossy cocoa-brown with subtle warmth.', rule: 'No bleach on virgin hair. 20 Vol enough for subtle rich lift.' },
+        { term: 'Caramel',      family: 'Golden Copper',    codes: ['7.35', '8.34', '7.3'],  swatch: '#A46A3C', expect: 'Sweet sunlit golden-brown ribbons or global.', rule: 'Lift to Level 7 (orange-yellow) minimum for clean caramel glow.' },
+        { term: 'Mocha',        family: 'Balanced Neutral', codes: ['5.12', '6.13', '4.15'], swatch: '#5B4539', expect: 'Creamy espresso brown — neither too red nor flat grey.', rule: 'Ideal for Indian clients scared of orange brassiness.' },
+        { term: 'Hazel',        family: 'Cool Gold-Beige',  codes: ['6.23', '7.13', '6.32'], swatch: '#84684B', expect: 'Soft earthy brown-blonde with muted gold shimmer.', rule: 'Level 6–7 clean lift pe crisp dikhta hai; check in 5000K light.' },
+        { term: 'Cinnamon',     family: 'Spicy Copper-Gold',codes: ['6.34', '7.43', '6.4'],  swatch: '#8D502D', expect: 'Warm spiced amber-brown with coppery shine.', rule: 'Level 6–7 base perfect. Sulfate-free shampoo recommend karo.' },
+        { term: 'Honey Blonde', family: 'Golden Warm',      codes: ['9.31', '8.3', '9.3'],   swatch: '#C9A86A', expect: 'Bright warm golden blonde without harsh brass.', rule: 'Lift to Level 8.5–9 (yellow/pale yellow) before toning.' },
+        { term: 'Ash Brown',    family: 'Cool Smokey',      codes: ['5.1', '6.1', '6.11'],   swatch: '#695E54', expect: 'Smoky cool brunette with zero orange/red glint.', rule: 'Orange expose hoga to blue (.1) zaroor chahiye; Cool Cover best.' },
+        { term: 'Chestnut',     family: 'Golden Mahogany',  codes: ['6.35', '5.35', '4.45'], swatch: '#7A4730', expect: 'Warm nutty brown with soft reddish-gold shine.', rule: 'Classic low-maintenance shade on dark Indian bases (Level 3–4).' },
+        { term: 'Burgundy',     family: 'Wine / Plum Red',  codes: ['4.26', '5.20', '5.62'], swatch: '#522234', expect: 'Deep wine-red plum that pops under sunlight.', rule: 'Direct 20 Vol on dark hair or Level 5–6 for brighter plum glow.' },
+        { term: 'Beige Blonde', family: 'Neutral Creamy',   codes: ['9.02', '8.31', '9.13'], swatch: '#C9B596', expect: 'Balanced sand-cream blonde — not yellow, not grey.', rule: 'Level 9 pale yellow base mandatory; don’t over-mix extra ash!' },
+        { term: 'Coffee',       family: 'Deep Natural Br.', codes: ['4', '5', '4.15'],       swatch: '#463329', expect: 'Rich dark espresso coffee brown, clean & glossy.', rule: 'Keep 20 Vol on roots, 12.5 Vol on faded lengths for even shine.' },
+        { term: 'Toffee',       family: 'Amber Brown-Gold', codes: ['7.35', '7.3', '6.34'],  swatch: '#9B6538', expect: 'Warm buttery amber brown slightly deeper than honey.', rule: 'Level 7 base pe golden-mahogany depth best pop karta hai.' },
+        { term: 'Bronze',       family: 'Metallic Warm',    codes: ['6.34', '7.45', '5.5'],  swatch: '#834A2D', expect: 'Rich toasted metallic brown with copper-gold light.', rule: 'Great transition from old red/copper fades into luxury brown.' }
+      ];
+
+      // 6 Red Anti-Fade Rules
+      const RED_RULES = [
+        { num: '01', title: 'Keep Lift Within Level 7', text: 'Red shades ke liye hair Level 7 (Orange-Copper) se zyada lift mat karo. Level 9–10 pe red jaldi wash out hokar washed-out pink ban jata hai.' },
+        { num: '02', title: 'Use Pre-Pigmentation Fillers', text: 'Pre-lightened ya porous ends pe direct red mat lagao. Pehle copper/red filler ya warm deposit lagao taaki pigment securely grip kare.' },
+        { num: '03', title: 'Lower Developers for Deposit', text: 'Deposit aur mid-length refresh ke liye 12.5 Vol, 9 Vol ya 6 Vol use karo. High Vol (30–40) cuticle zyada khol ke red fade speed badha deta hai.' },
+        { num: '04', title: 'Cold Rinses at Backwash', text: 'Garam paani se red instant drain hota hai. Backwash pe hamesha cool / cold water se rinse karo taaki cuticle seal aur mirror shine lock ho.' },
+        { num: '05', title: 'Skip Day-One Shampoo (Delay 48–72 Hrs)', text: 'Color ke din shampoo skip karo — sirf emulsify, rinse & mask seal. Client ko strict bolo pehla wash 48–72 hours baad kare.' },
+        { num: '06', title: 'Use Sulfate-Free Care', text: 'Strict sulfate-free, color-protect shampoo & heat protectant. Hot straighteners aur hard water red pigment ko sabse tez fade karte hain.' }
+      ];
+
+      // Color-Depositing Pigment Masks
+      const PIGMENT_MASKS = [
+        {
+          brand: "L'Oréal Professionnel",
+          product: 'Chroma Crème & Vitamino Color Care',
+          shades: 'Color-correcting & tone-maintenance range (pair with Vitamino Color mask for red seal)',
+          usage: 'Towel-dry washed hair pe 5–15 min apply karo (gloves on), then cold rinse. Weekly 1x to prevent dullness & lock shine.'
+        },
+        {
+          brand: 'Wella Professionals',
+          product: 'Color Fresh Mask',
+          shades: 'Red, Copper Glow, Rose Blaze, Pearl Blonde, Caramel Glaze',
+          usage: 'Fresh red clients ko home care mein Red ya Copper Glow do. Damp hair pe 10 min leave karo — zero damage pigment top-up.'
+        },
+        {
+          brand: 'Schwarzkopf Professional',
+          product: 'Chroma ID Bonding Color Mask',
+          shades: '6-88 (Red), 7-77 (Copper), 9.5-1 (Ash), 9.5-19 (Violet), 0-00 Clear',
+          usage: 'Built-in bonding care ke saath intense pigment deposit. 5–10 min for soft refresh, 15–20 min for stronger red revival.'
+        },
+        {
+          brand: 'Moroccanoil',
+          product: 'Color Depositing Mask',
+          shades: 'Bordeaux, Copper, Hibiscus, Cocoa, Platinum',
+          usage: 'Deep conditioning + vibrant deposit — dry/porous red ends ke liye salon finish mein Bordeaux ya Copper 5–7 min ideal hai.'
+        }
+      ];
+
+      // Backwash Rescue 3 Options
+      const RESCUE_OPTIONS = [
+        {
+          id: 'clarify',
+          min: 4,
+          badge: 'Step 1 · Mildest',
+          title: 'Gentle Clarifying Wash / Shampoo Cap',
+          timing: '3–5 min emulsify',
+          steps: [
+            'Mild clarifying shampoo (or equal mix clarifying + lukewarm water) wet hair pe apply karo.',
+            'Mid-lengths & dull areas pe gently emulsify 3–5 min — harsh scrubbing mat karo.',
+            'As soon as flat grey/green cast softens, rinse & apply conditioning seal.'
+          ],
+          note: 'Best when 8.31 just slightly over-grabbed on porous tips.'
+        },
+        {
+          id: 'gloss',
+          min: 6,
+          badge: 'Step 2 · Most Reliable',
+          title: 'Express Warm Gloss',
+          timing: '5–7 min visual watch',
+          steps: [
+            'Mix Dia Light 8.3 or 9.3 + 6 Vol / 9 Vol (1:1.5) in applicator bottle.',
+            'Towel-dried hair pe sirf dull/muddy sections pe apply karo.',
+            'Har 2 min visual check karo; warm luminous Level 8 dikhte hi cold rinse.'
+          ],
+          note: 'Cancels green/ash muddiness cleanly without opening the cuticle.'
+        },
+        {
+          id: 'soapcap',
+          min: 3,
+          badge: 'Step 3 · Last Resort',
+          title: 'Quick Bleach Wash / Soap Cap',
+          timing: '2–4 min visual watch',
+          steps: [
+            'Use only if hair turned overly dark / heavy muddy & Options 1–2 didn’t lift it.',
+            'Equal mix Lightener + 10/20 Vol + clarifying shampoo + warm water.',
+            'Massage continuously at basin 2–4 min, rinse immediately + tone softly if needed.'
+          ],
+          note: 'Caution: Zero unattended leave! Watch every 30 seconds.'
+        }
+      ];
+
+      // Interactive SOP Checklist
+      const SOP_ITEMS = [
+        { id: 'pre1', cat: 'Pre-Lightening', title: 'Newsprint thickness sections', note: 'Patli transparent slicing so heat & bleach lift evenly — dark patch nahi aayega.' },
+        { id: 'pre2', cat: 'Pre-Lightening', title: 'Vertical saturation & comb tension', note: 'Dono sides properly coat karo, fine comb tension se dry pockets zero rakho.' },
+        { id: 'pre3', cat: 'Pre-Lightening', title: 'Foil cushion lock', note: 'Tight flat press mat karo; halka air cushion fold rakho to avoid bleed marks & hot spots.' },
+        { id: 'bal1', cat: 'Balayage & Blending', title: 'Feathering & V-stroke', note: 'Brush vertically/diagonally feather karo — harsh straight horizontal line avoid karo.' },
+        { id: 'bal2', cat: 'Balayage & Blending', title: '45° internal / external elevation', note: 'Consistent angle maintains soft grow-out line & seamless graduation.' },
+        { id: 'bal3', cat: 'Balayage & Blending', title: 'Teasing consistency', note: 'Har section pe same tension, depth aur backcomb distance maintain karo.' },
+        { id: 'glo1', cat: 'Global & Deposit', title: 'Porosity equalization (water mist / filler)', note: 'Dry porous ends pe pehle mist/filler lagao taaki ash/dark tone grab na kare.' },
+        { id: 'glo2', cat: 'Global & Deposit', title: 'Zone application (Roots → Mids → Ends)', note: 'Virgin roots, previously colored mids aur fragile ends ka developer alag rakho.' },
+        { id: 'glo3', cat: 'Global & Deposit', title: '2–3 min backwash emulsification', note: 'Rinse se pehle thoda warm water add karke massage emulsify karo — shine & scalp clean dono!' },
+        { id: 'fin1', cat: 'Finish & Presentation', title: 'Tension blow-dry / soft waves', note: 'Smooth cuticle alignment shows exact reflection, blend aur premium gloss.' },
+        { id: 'fin2', cat: 'Finish & Presentation', title: 'Neutral daylight check (4000K–5000K)', note: 'Yellow salon bulbs client ko fool kar sakti hain — exit se pehle neutral light mein verify karo.' }
+      ];
+
+      // 4 Oxydant Decision Cards
+      const OXYDANTS = [
+        {
+          vol: '12.5 Vol', pct: '3.75%', lift: '0 Lift · Deposit Only',
+          use: ['Light-to-dark deposit (no fast fade)', 'Post-bleach toning backup (when Dia Light unavailable)', 'Mid-lengths & ends colour refresh'],
+          avoid: ['Stubborn grey coverage', 'Dark hair ko lighter banana']
+        },
+        {
+          vol: '20 Vol', pct: '6%', lift: '1 – 2 Levels Lift',
+          use: ['Standard 100% grey coverage', 'Same-level or 1–2 level lift on virgin hair', 'Everyday global Majirel & root touch-ups'],
+          avoid: ['Already bleached/fragile ends deposit', '3–4 level blonde lift']
+        },
+        {
+          vol: '30 Vol', pct: '9%', lift: '2 – 3 Levels Lift',
+          use: ['2–3 levels lift on healthy virgin dark hair', 'Fashion reds / coppers needing extra brightness', 'Majirouge / Majicontrast vibrant lifts'],
+          avoid: ['Over-processed or fine compromised hair', 'Toning / glossing at the basin']
+        },
+        {
+          vol: '40 Vol', pct: '12%', lift: '3 – 4 Levels / Highlift',
+          use: ['Strictly Highlift series (Majilift, Special Blonde 12/)', 'Healthy resistant virgin hair only'],
+          avoid: ['Fine, fragile or previously bleached hair', 'Sensitive scalp / on-scalp bleach']
+        }
+      ];
+
+      // 17 Multi-Brand Mixing Ratio Presets
+      const MIX_PRESETS = [
+        // L'Oréal (7)
+        { id: 'l-maj', brand: "L'Oréal", name: 'Majirel / Majirouge / Cool Cover', ratios: [1.5], category: 'Permanent', dev: '12.5 / 20 / 30 Vol Oxydant', unit: 'ml', note: '35 min standard timing. Roots 20 Vol, ends refresh 12.5 Vol.' },
+        { id: 'l-majl', brand: "L'Oréal", name: 'Majilift', ratios: [2], category: 'Highlift', dev: '30 / 40 Vol Oxydant', unit: 'ml', note: '50 min development. Virgin healthy bases only.' },
+        { id: 'l-majc', brand: "L'Oréal", name: 'Majicontrast', ratios: [1.5], category: 'Contrast / Fashion', dev: '20 / 30 / 40 Vol Oxydant', unit: 'ml', note: 'Off-scalp highlights only — high pigment red/copper punch.' },
+        { id: 'l-dial', brand: "L'Oréal", name: 'Dia Light', ratios: [1.5], category: 'Acidic Gloss / Toner', dev: '6 / 9 Vol Diactivateur', unit: 'ml', note: 'Zero lift acidic toner — post-bleach shine & porosity safe.' },
+        { id: 'l-diac', brand: "L'Oréal", name: 'Dia Color', ratios: [1.5], category: 'Alkaline Demi', dev: '6 / 9 / 15 Vol Diactivateur', unit: 'ml', note: 'Ammonia-free tone-on-tone with rich glow & grey blending.' },
+        { id: 'l-inoa', brand: "L'Oréal", name: 'INOA', ratios: [1], category: 'Oil Permanent (ODS)', dev: '10 / 20 / 30 Vol INOA Oxydant', unit: 'g', note: 'Ammonia-free oil system — always weigh developer strictly 1:1.' },
+        { id: 'l-blond', brand: "L'Oréal", name: 'Blond Studio', ratios: [1.5, 2], category: 'Lightener', dev: '20 / 30 Vol (check variant)', unit: 'ml', note: 'Use 1:1.5 for open-air/thicker hold or 1:2 for enclosed foils.' },
+
+        // Schwarzkopf (5)
+        { id: 's-ir', brand: 'Schwarzkopf', name: 'Igora Royal', ratios: [1], category: 'Permanent', dev: '3% / 6% / 9% / 12% Oil Dev', unit: 'ml', note: 'True-to-tuft pigment. Classic 1:1 ratio for easy floor weighing.' },
+        { id: 's-ihl', brand: 'Schwarzkopf', name: 'Igora Highlifts', ratios: [2], category: 'Highlift', dev: '9% / 12% Oil Developer', unit: 'ml', note: '30–45 min. Lifts up to 4–5 levels on virgin healthy hair.' },
+        { id: 's-iv', brand: 'Schwarzkopf', name: 'Igora Vibrance', ratios: [1], category: 'Demi-Permanent', dev: '1.9% / 4% Activator (Gel/Lotion)', unit: 'ml', note: 'Moisture-protecting demi — ideal pastel & toning cocktail base.' },
+        { id: 's-ivb', brand: 'Schwarzkopf', name: 'Igora Vario Blond', ratios: [2], category: 'Lightener', dev: '3% / 6% / 9% Oil Developer', unit: 'ml', note: '1:2 dust-free blue/white powder for clean even lifts.' },
+        { id: 's-bm', brand: 'Schwarzkopf', name: 'BlondMe', ratios: [1.5, 2, 2.5], category: 'Bonding Lightener', dev: '2% / 6% / 9% Premium Dev', unit: 'ml', note: 'Flexible 1:1.5 to 1:2.5 consistency; check scalp vs off-scalp.' },
+
+        // Wella (5)
+        { id: 'w-kp', brand: 'Wella', name: 'Koleston Perfect ME+', ratios: [1], category: 'Permanent', dev: '4% / 6% / 9% / 12% Welloxon', unit: 'ml', note: 'ME+ reduced allergy formula. Standard 30–40 min heat-free.' },
+        { id: 'w-sb', brand: 'Wella', name: 'Special Blonde 12/', ratios: [2], category: 'Highlift', dev: '9% / 12% Welloxon Perfect', unit: 'ml', note: '50–60 min development. Always use 1:2 for clean blonde lift.' },
+        { id: 'w-ill', brand: 'Wella', name: 'Illumina Color', ratios: [1], category: 'Sheer Permanent', dev: '4% / 6% / 9% / 12% Welloxon', unit: 'ml', note: 'Luminous light-reflecting finish — natural multi-dimensional look.' },
+        { id: 'w-ct', brand: 'Wella', name: 'Color Touch', ratios: [2], category: 'Demi-Permanent', dev: '1.9% / 4% Color Touch Emulsion', unit: 'ml', note: 'Ammonia-free gloss & tone refresh — always mix 1:2.' },
+        { id: 'w-bld', brand: 'Wella', name: 'Blondor', ratios: [1.5, 2], category: 'Lightener', dev: '1.9% / 4% / 6% / 9% Welloxon', unit: 'ml', note: '1:1.5 to 1:2 cream consistency. On-scalp max 6% (20 Vol).' }
+      ];
+
+      /* =======================================================
+         2. UTILITIES (Safe Clipboard, Storage, Toast, Parsing)
+         ======================================================= */
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      // Iframe-safe copy helper (fallback textarea + execCommand)
+      function copyText(text, btn) {
+        const markCopied = () => {
+          showToast('Copied: ' + (text.length > 36 ? text.slice(0, 36) + '…' : text));
+          if (btn) {
+            const orig = btn.dataset.origLabel || btn.textContent;
+            btn.dataset.origLabel = orig;
+            btn.textContent = '✓ Copied!';
+            btn.classList.add('copied');
+            clearTimeout(btn._copyTimeout);
+            btn._copyTimeout = setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove('copied');
+            }, 1500);
+          }
+        };
+
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            markCopied();
+          } catch (err) {
+            showToast('Select & copy manually');
+          }
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function safeGetStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) { /* sandboxed iframe safe */ }
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rgbToHex(r, g, b) {
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+      }
+
+      function mixRgb(a, b, t) {
+        return [
+          a[0] * (1 - t) + b[0] * t,
+          a[1] * (1 - t) + b[1] * t,
+          a[2] * (1 - t) + b[2] * t
+        ];
+      }
+
+      function luminance(hex) {
+        const [r, g, b] = hexToRgb(hex);
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      }
+
+      /* =======================================================
+         3. TAB NAVIGATION
+         ======================================================= */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(tabId) {
+        tabButtons.forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =======================================================
+         4. TAB 1: LIVE SHADE CODE DECODER & SHADE CARD
+         ======================================================= */
+      let currentShadeCode = '7.35';
+      let currentShadeFamily = 'all';
+
+      function parseShadeCode(raw) {
+        const cleaned = String(raw || '').trim().replace(',', '.').replace(/[^0-9.]/g, '');
+        if (!cleaned) return { error: 'Enter a Majirel code like 7.35, 8.31 or 9.02.' };
+
+        const match = cleaned.match(/^(\d{1,2})(?:\.(\d{1,2}))?$/);
+        if (!match) return { error: 'Use format Level.Reflect — e.g. 4.35, 6.1 or 10.12.' };
+
+        const level = parseInt(match[1], 10);
+        if (level < 1 || level > 10) {
+          return { error: 'Majirel base level must be between 1 (Black) and 10 (Lightest Blonde).' };
+        }
+
+        const refStr = match[2] || '';
+        const r1 = refStr.length >= 1 ? parseInt(refStr[0], 10) : null;
+        const r2 = refStr.length >= 2 ? parseInt(refStr[1], 10) : null;
+
+        if ((r1 !== null && !REFLECTS[r1]) || (r2 !== null && !REFLECTS[r2])) {
+          return { error: 'Reflect digits must be between 0 and 8 (.0–.8).' };
+        }
+
+        const normalized = refStr ? `${level}.${refStr}` : `${level}`;
+        return { level, refStr, r1, r2, normalized };
+      }
+
+      function computeApproxSwatch(parsed) {
+        const exact = SHADE_CARD.find(s => s.code === parsed.normalized);
+        if (exact) return exact.hex;
+
+        const baseRgb = hexToRgb(LEVELS[parsed.level].hex);
+        if (parsed.r1 === null) return LEVELS[parsed.level].hex;
+        const pRgb = REFLECTS[parsed.r1].rgb;
+        let out = mixRgb(baseRgb, pRgb, parsed.r1 === 0 ? 0.1 : (parsed.r1 === parsed.r2 ? 0.58 : 0.42));
+        if (parsed.r2 !== null && parsed.r2 !== 0 && parsed.r2 !== parsed.r1) {
+          out = mixRgb(out, REFLECTS[parsed.r2].rgb, 0.28);
+        }
+        return rgbToHex(out[0], out[1], out[2]);
+      }
+
+      function describeToneRatio(parsed) {
+        const { r1, r2 } = parsed;
+        if (r1 === null) {
+          return { pPct: 100, sPct: 0, pLabel: '100% Natural Base', sLabel: 'No secondary reflect', pColor: '#7D746A', sColor: '#EBE5DC', mode: 'Pure natural level for balanced coverage.' };
+        }
+        if (r2 === null) {
+          return { pPct: 100, sPct: 0, pLabel: `100% .${r1} ${REFLECTS[r1].name}`, sLabel: 'Single reflect', pColor: REFLECTS[r1].pigment, sColor: '#EBE5DC', mode: 'Single pure reflect tone — clean & direct.' };
+        }
+        if (r1 === 0 && r2 > 0) {
+          return { pPct: 30, sPct: 70, pLabel: `Soft .${r2} ${REFLECTS[r2].name} (30%)`, sLabel: '70% Natural Base (.0)', pColor: REFLECTS[r2].pigment, sColor: REFLECTS[0].pigment, mode: 'Leading .0 means softened/mild pastel reflect.' };
+        }
+        if (r2 === 0) {
+          return { pPct: 70, sPct: 30, pLabel: `70% .${r1} ${REFLECTS[r1].name}`, sLabel: '30% Soft Natural (.0)', pColor: REFLECTS[r1].pigment, sColor: REFLECTS[0].pigment, mode: 'Trailing .0 adds soft intensity & natural blend.' };
+        }
+        if (r1 === r2) {
+          return { pPct: 100, sPct: 0, pLabel: `Deep Double .${r1}${r2} ${REFLECTS[r1].name}`, sLabel: 'Intensified tone', pColor: REFLECTS[r1].pigment, sColor: '#EBE5DC', mode: `Double digit (.${r1}${r2}) = intense/deep ${REFLECTS[r1].name.toLowerCase()} pigment.` };
+        }
+        return {
+          pPct: 70, sPct: 30,
+          pLabel: `70% Primary (.${r1} ${REFLECTS[r1].name})`,
+          sLabel: `30% Secondary (.${r2} ${REFLECTS[r2].name})`,
+          pColor: REFLECTS[r1].pigment,
+          sColor: REFLECTS[r2].pigment,
+          mode: `Classic Majirel split: 70% .${r1} dominant + 30% .${r2} undertone.`
+        };
+      }
+
+      function renderDecoder(raw) {
+        const container = document.getElementById('decoderResult');
+        const parsed = parseShadeCode(raw);
+
+        if (parsed.error) {
+          container.innerHTML = `<div class="empty-state" style="border-style:solid;"><strong>Check Shade Code</strong><p style="margin:6px 0 0;">${parsed.error}</p></div>`;
+          return;
+        }
+
+        currentShadeCode = parsed.normalized;
+        const lv = LEVELS[parsed.level];
+        const exact = SHADE_CARD.find(s => s.code === parsed.normalized);
+        const swatchHex = computeApproxSwatch(parsed);
+        const r1Obj = parsed.r1 !== null ? REFLECTS[parsed.r1] : null;
+        const r2Obj = parsed.r2 !== null ? REFLECTS[parsed.r2] : null;
+        const ratio = describeToneRatio(parsed);
+
+        const friendlyName = exact
+          ? exact.name
+          : `${lv.name}${r1Obj ? ' ' + r1Obj.name : ''}${r2Obj && r2Obj !== r1Obj ? ' ' + r2Obj.name : ''}`;
+
+        let tempTag = 'Neutral';
+        if (r1Obj && r1Obj.temp === 'Cool') tempTag = 'Cool Tone';
+        else if (r1Obj && r1Obj.temp === 'Warm') tempTag = 'Warm Tone';
+        else if (r1Obj && r1Obj.name === 'Natural' && r2Obj) tempTag = `Soft ${r2Obj.temp}`;
+
+        const tempPillCls = tempTag.includes('Cool') ? 'pill-outline' : (tempTag.includes('Warm') ? 'pill-warn' : 'pill');
+        const pTextColor = luminance(ratio.pColor) > 0.56 ? '#1C1B19' : '#FFFFFF';
+        const sTextColor = luminance(ratio.sColor) > 0.56 ? '#1C1B19' : '#FFFFFF';
+        const activeLight = document.body.classList.contains('lighting-warm') ? '3000K Warm Salon' : '5000K Daylight';
+
+        // Generate slight fiber variation gradient
+        const [rr, gg, bb] = hexToRgb(swatchHex);
+        const lightHex = rgbToHex(rr + 24, gg + 20, bb + 18);
+        const darkHex = rgbToHex(rr - 24, gg - 22, bb - 20);
+
+        container.innerHTML = `
+          <div class="swatch-hero hair-swatch hair-swatch-lit" style="background: linear-gradient(125deg, ${darkHex} 0%, ${swatchHex} 48%, ${lightHex} 100%);">
+            <span class="swatch-hero-badge">${activeLight}</span>
+            <span class="swatch-hero-badge mono">${swatchHex.toUpperCase()}</span>
+          </div>
+
+          <div class="decoder-headline">
+            <div>
+              <div class="decoded-code">${parsed.normalized}</div>
+              <div class="decoded-name">${friendlyName}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill ${tempPillCls}">${tempTag}</span>
+              <span class="pill pill-dark">Lvl ${parsed.level}</span>
+            </div>
+          </div>
+
+          <div class="breakdown-cols">
+            <div class="b-box">
+              <div class="b-label">Base Depth (1–10)</div>
+              <div class="b-val"><span class="b-dot" style="background:${lv.hex};"></span> ${parsed.level} · ${lv.name}</div>
+              <div class="b-desc"><b>UP:</b> ${lv.up}<br>${lv.tip}</div>
+            </div>
+
+            <div class="b-box">
+              <div class="b-label">Primary Reflect</div>
+              <div class="b-val">${r1Obj ? `<span class="b-dot" style="background:${r1Obj.pigment};"></span> .${parsed.r1} · ${r1Obj.name}` : 'None (.0)'}</div>
+              <div class="b-desc">${r1Obj ? `${r1Obj.hinglish}.<br><i>${r1Obj.neutralizes}</i>` : 'Pure natural base depth — zero reflect tint.'}</div>
+            </div>
+
+            <div class="b-box">
+              <div class="b-label">Secondary Reflect</div>
+              <div class="b-val">${r2Obj ? `<span class="b-dot" style="background:${r2Obj.pigment};"></span> .${parsed.r2} · ${r2Obj.name}` : 'None'}</div>
+              <div class="b-desc">${r2Obj ? (parsed.r2 === parsed.r1 ? `Double .${parsed.r1}${parsed.r2} intensifies ${r2Obj.name.toLowerCase()} tone.` : `${r2Obj.hinglish}.<br><i>${r2Obj.neutralizes}</i>`) : 'Single reflect formula — straightforward tone.'}</div>
+            </div>
+          </div>
+
+          <div class="ratio-wrap">
+            <div class="ratio-labels">
+              <span>${ratio.pLabel}</span>
+              <span>${ratio.sPct > 0 ? ratio.sLabel : ''}</span>
+            </div>
+            <div class="ratio-bar">
+              <div class="ratio-seg" style="width:${ratio.pPct}%; background:${ratio.pColor}; color:${pTextColor};">${ratio.pPct}%</div>
+              ${ratio.sPct > 0 ? `<div class="ratio-seg" style="width:${ratio.sPct}%; background:${ratio.sColor}; color:${sTextColor};">${ratio.sPct}%</div>` : ''}
+            </div>
+            <div style="margin-top:6px; font-size:11.5px; color:var(--ink-muted);">${ratio.mode}</div>
+          </div>
+        `;
+
+        // Sync active pills & shade tiles
+        document.querySelectorAll('.example-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.code === currentShadeCode);
+        });
+        document.querySelectorAll('.shade-tile').forEach(t => {
+          t.classList.toggle('selected', t.dataset.code === currentShadeCode);
+        });
+      }
+
+      const FAMILY_LABELS = {
+        naturals: 'Naturals (.0) — Balanced Coverage',
+        cool:     'Ash & Cool (.1 / .2 / .11 / .02) — Anti-Brass',
+        gold:     'Gold & Beige (.3 / .13 / .31) — Honey & Sand',
+        copper:   'Copper & Warm Gold (.4 / .34 / .35) — Amber & Caramel',
+        red:      'Mahogany, Red & Plum (.5 / .6 / .20) — Rich Fashion'
+      };
+
+      function renderShadeCard() {
+        const container = document.getElementById('shadeCardContainer');
+        const families = currentShadeFamily === 'all'
+          ? ['naturals', 'cool', 'gold', 'copper', 'red']
+          : [currentShadeFamily];
+
+        container.innerHTML = families.map(fam => {
+          const items = SHADE_CARD.filter(s => s.family === fam);
+          return `
+            <div class="shade-group">
+              <div class="shade-group-title">
+                <span>${FAMILY_LABELS[fam]}</span>
+                <span class="mono">${items.length} shades</span>
+              </div>
+              <div class="shade-grid">
+                ${items.map(s => {
+                  const [r, g, b] = hexToRgb(s.hex);
+                  const hi = rgbToHex(r + 22, g + 18, b + 15);
+                  const lo = rgbToHex(r - 18, g - 18, b - 16);
+                  return `
+                    <button type="button" class="shade-tile ${s.code === currentShadeCode ? 'selected' : ''}" data-code="${s.code}" title="${s.code} ${s.name}">
+                      <div class="shade-tile-swatch hair-swatch hair-swatch-lit" style="background:linear-gradient(125deg, ${lo}, ${s.hex} 50%, ${hi});"></div>
+                      <span class="shade-tile-code">${s.code}</span>
+                      <span class="shade-tile-name">${s.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.shade-tile').forEach(tile => {
+          tile.addEventListener('click', () => {
+            const code = tile.dataset.code;
+            document.getElementById('shadeInput').value = code;
+            renderDecoder(code);
+            if (window.innerWidth < 800) {
+              document.getElementById('decoderResultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+      }
+
+      // Wire Decoder controls
+      const shadeInput = document.getElementById('shadeInput');
+      shadeInput.addEventListener('input', () => renderDecoder(shadeInput.value));
+      document.getElementById('decodeBtn').addEventListener('click', () => renderDecoder(shadeInput.value));
+      shadeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderDecoder(shadeInput.value); });
+
+      document.querySelectorAll('.example-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          shadeInput.value = pill.dataset.code;
+          renderDecoder(pill.dataset.code);
+        });
+      });
+
+      // Lighting Toggle (Daylight 5000K / Warm Salon 3000K)
+      document.querySelectorAll('.lighting-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.light;
+          document.querySelectorAll('.lighting-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.body.classList.toggle('lighting-warm', mode === 'warm');
+          document.body.classList.toggle('lighting-daylight', mode === 'daylight');
+          document.getElementById('lightingNote').innerHTML = mode === 'warm'
+            ? '<span>Warm 3000K tungsten light: Hair actual se zyada golden/warm dikhta hai. Final cool tone sirf 5000K daylight mein verify karein!</span>'
+            : '<span>Neutral 5000K check: True reflection dikhta hai — final tone verify karne ke liye best light.</span>';
+          renderDecoder(shadeInput.value);
+        });
+      });
+
+      // Shade Card Family Filters
+      document.querySelectorAll('#shadeFamilyFilters .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          currentShadeFamily = pill.dataset.family;
+          document.querySelectorAll('#shadeFamilyFilters .filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+          renderShadeCard();
+        });
+      });
+
+      /* =======================================================
+         5. TAB 2: 30 SALON COCKTAILS
+         ======================================================= */
+      let cocktailBrand = 'all';
+      const cocktailSearch = document.getElementById('cocktailSearch');
+      const cocktailClear = document.getElementById('cocktailSearchClear');
+
+      function renderCocktails() {
+        const q = cocktailSearch.value.trim().toLowerCase();
+        cocktailClear.classList.toggle('visible', q.length > 0);
+
+        const list = COCKTAILS.filter(c => {
+          const brandOk = cocktailBrand === 'all' || c.brand === cocktailBrand;
+          const qOk = !q || `${c.name} ${c.brand} ${c.formula} ${c.lift} ${c.finish}`.toLowerCase().includes(q);
+          return brandOk && qOk;
+        });
+
+        document.getElementById('cocktailCount').textContent = `Showing ${list.length} of ${COCKTAILS.length} cocktails`;
+
+        const grid = document.getElementById('cocktailGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No cocktail matched "<b>${q}</b>". <br><button type="button" class="btn btn-secondary btn-sm" id="resetCocktailBtn" style="margin-top:10px;">Reset Search</button></div>`;
+          const rb = document.getElementById('resetCocktailBtn');
+          if (rb) rb.addEventListener('click', () => {
+            cocktailSearch.value = '';
+            cocktailBrand = 'all';
+            document.querySelectorAll('#cocktailBrandFilters .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.brand === 'all'));
+            renderCocktails();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map((c, idx) => `
+          <div class="card cocktail-card">
+            <div class="cocktail-top">
+              <div class="swatch-dot-lg hair-swatch-lit" style="background:${c.swatch};"></div>
+              <div style="min-width:0; flex:1;">
+                <h3 class="cocktail-title">${c.name}</h3>
+                <div class="cocktail-badges">
+                  <span class="pill pill-dark">${c.brand}</span>
+                  <span class="pill">${c.lift}</span>
+                </div>
+              </div>
+            </div>
+            <div class="formula-box">${c.formula}</div>
+            <div class="cocktail-footer">
+              <span class="cocktail-finish">${c.finish}</span>
+              <button type="button" class="btn btn-secondary btn-sm copy-cocktail-btn" data-copy="${escapeAttr(c.brand + ' — ' + c.name + ': ' + c.formula + ' | Base: ' + c.lift)}">Copy Formula</button>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.copy-cocktail-btn').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+        });
+      }
+
+      function escapeAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      document.querySelectorAll('#cocktailBrandFilters .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          cocktailBrand = pill.dataset.brand;
+          document.querySelectorAll('#cocktailBrandFilters .filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+          renderCocktails();
+        });
+      });
+
+      cocktailSearch.addEventListener('input', renderCocktails);
+      cocktailClear.addEventListener('click', () => { cocktailSearch.value = ''; renderCocktails(); cocktailSearch.focus(); });
+
+      /* =======================================================
+         6. TAB 3: CLIENT TERMS & REFERENCE
+         ======================================================= */
+      const termSearch = document.getElementById('termSearch');
+      const termClear = document.getElementById('termSearchClear');
+
+      function renderTerms() {
+        const q = termSearch.value.trim().toLowerCase();
+        termClear.classList.toggle('visible', q.length > 0);
+
+        const list = CLIENT_TERMS.filter(t =>
+          !q || `${t.term} ${t.family} ${t.codes.join(' ')} ${t.expect} ${t.rule}`.toLowerCase().includes(q)
+        );
+        document.getElementById('termCount').textContent = `${list.length} ${list.length === 1 ? 'Term' : 'Terms'}`;
+
+        const grid = document.getElementById('termGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No client term found for "<b>${q}</b>".</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(t => {
+          const [r, g, b] = hexToRgb(t.swatch);
+          const hi = rgbToHex(r + 22, g + 18, b + 15);
+          const lo = rgbToHex(r - 18, g - 18, b - 16);
+          return `
+            <div class="card term-card">
+              <div class="term-head">
+                <div class="term-swatch hair-swatch hair-swatch-lit" style="background:linear-gradient(125deg, ${lo}, ${t.swatch} 50%, ${hi});"></div>
+                <div>
+                  <h3 class="term-name">${t.term}</h3>
+                  <span class="pill" style="margin-top:3px;">${t.family}</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                <span style="font-size:11px; font-weight:700; color:var(--ink-subtle); text-transform:uppercase; letter-spacing:0.04em;">Majirel:</span>
+                ${t.codes.map(code => `<button type="button" class="code-chip-btn" data-jump="${code}" title="Decode ${code}">${code}</button>`).join('')}
+              </div>
+              <div style="font-size:12.5px; color:var(--ink); line-height:1.4;">${t.expect}</div>
+              <div style="font-size:11.5px; color:var(--ink-muted); background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:7px 9px;">
+                <b>Floor Rule:</b> ${t.rule}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.code-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.jump;
+            shadeInput.value = code;
+            renderDecoder(code);
+            switchTab('decoder');
+            showToast(`Loaded ${code} in Decoder`);
+          });
+        });
+      }
+
+      termSearch.addEventListener('input', renderTerms);
+      termClear.addEventListener('click', () => { termSearch.value = ''; renderTerms(); termSearch.focus(); });
+
+      /* =======================================================
+         7. TAB 4: RED CARE & PIGMENT MASKS
+         ======================================================= */
+      function renderRedCare() {
+        document.getElementById('redRulesGrid').innerHTML = RED_RULES.map(r => `
+          <div class="card rule-card">
+            <div class="rule-num">${r.num}</div>
+            <div>
+              <h4>${r.title}</h4>
+              <p>${r.text}</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('masksGrid').innerHTML = PIGMENT_MASKS.map(m => `
+          <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-subtle);">${m.brand}</div>
+                <h4 style="margin:2px 0 0; font-size:14.5px; font-weight:700;">${m.product}</h4>
+              </div>
+              <span class="pill">Pigment Mask</span>
+            </div>
+            <div style="font-size:12px; background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:7px 9px;">
+              <b>Shades:</b> ${m.shades}
+            </div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.45;">
+              <b>Usage:</b> ${m.usage}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function updateBoosterCalc() {
+        const total = Math.max(10, parseFloat(document.getElementById('boosterTotalWeight').value) || 50);
+        const pct = parseInt(document.getElementById('boosterSlider').value, 10);
+        const booster = +(total * pct / 100).toFixed(1);
+        const base = +(total - booster).toFixed(1);
+
+        document.getElementById('boosterPctLabel').textContent = `${pct}% Booster`;
+        document.getElementById('boosterBaseSeg').style.width = `${100 - pct}%`;
+        document.getElementById('boosterBaseSeg').textContent = `${100 - pct}% Base Shade`;
+        document.getElementById('boosterMixSeg').style.width = `${pct}%`;
+        document.getElementById('boosterMixSeg').textContent = `${pct}%`;
+        document.getElementById('boosterOutput').textContent = `Base: ${base}g + Booster: ${booster}g`;
+      }
+
+      document.getElementById('boosterTotalWeight').addEventListener('input', updateBoosterCalc);
+      document.getElementById('boosterSlider').addEventListener('input', updateBoosterCalc);
+
+      /* =======================================================
+         8. TAB 5: BACKWASH RESCUE & EXPRESS TIMER
+         ======================================================= */
+      let selectedRescueId = 'clarify';
+      let timerTotalSec = 300;
+      let timerRemainingSec = 300;
+      let timerInterval = null;
+      let alertInterval = null;
+      let audioCtx = null;
+
+      function formatMMSS(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function playBeep() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          [0, 0.22, 0.44].forEach((offset, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(idx === 2 ? 980 : 780, audioCtx.currentTime + offset);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.22, audioCtx.currentTime + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + offset + 0.17);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + offset);
+            osc.stop(audioCtx.currentTime + offset + 0.18);
+          });
+        } catch (e) { /* audio optional */ }
+      }
+
+      function stopAlert() {
+        clearInterval(alertInterval);
+        alertInterval = null;
+        document.getElementById('timerCard').classList.remove('alerting');
+        document.getElementById('timerAlertBanner').style.display = 'none';
+        document.getElementById('timerStopAlert').style.display = 'none';
+        document.getElementById('timerStatusBadge').textContent = 'Ready';
+        document.getElementById('timerStatusBadge').className = 'pill pill-outline';
+      }
+
+      function updateTimerUI() {
+        document.getElementById('timerDisplay').textContent = formatMMSS(timerRemainingSec);
+        const pct = timerTotalSec > 0 ? ((timerTotalSec - timerRemainingSec) / timerTotalSec) * 100 : 0;
+        document.getElementById('timerProgressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+
+      function pauseTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerStartPause').textContent = '▶ Start Timer';
+        if (timerRemainingSec > 0 && !alertInterval) {
+          document.getElementById('timerStatusBadge').textContent = 'Paused';
+          document.getElementById('timerStatusBadge').className = 'pill pill-warn';
+        }
+      }
+
+      function startTimer() {
+        stopAlert();
+        if (timerRemainingSec <= 0) {
+          timerRemainingSec = timerTotalSec;
+        }
+        if (timerInterval) return;
+
+        // Prime audio context on user gesture
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+
+        document.getElementById('timerStartPause').textContent = '⏸ Pause';
+        document.getElementById('timerStatusBadge').textContent = 'Running';
+        document.getElementById('timerStatusBadge').className = 'pill pill-ok';
+
+        timerInterval = setInterval(() => {
+          timerRemainingSec -= 1;
+          updateTimerUI();
+          if (timerRemainingSec <= 0) {
+            timerRemainingSec = 0;
+            updateTimerUI();
+            pauseTimer();
+            document.getElementById('timerCard').classList.add('alerting');
+            document.getElementById('timerAlertBanner').style.display = 'block';
+            document.getElementById('timerStopAlert').style.display = 'inline-flex';
+            document.getElementById('timerStatusBadge').textContent = 'Time Up!';
+            document.getElementById('timerStatusBadge').className = 'pill pill-err';
+            playBeep();
+            alertInterval = setInterval(playBeep, 2400);
+          }
+        }, 1000);
+      }
+
+      function setTimerMinutes(min, autoStart) {
+        stopAlert();
+        pauseTimer();
+        timerTotalSec = min * 60;
+        timerRemainingSec = timerTotalSec;
+        updateTimerUI();
+        document.querySelectorAll('.timer-preset').forEach(p => {
+          p.classList.toggle('active', parseInt(p.dataset.min, 10) === min);
+        });
+        document.getElementById('timerStatusBadge').textContent = 'Ready';
+        document.getElementById('timerStatusBadge').className = 'pill pill-outline';
+        if (autoStart) startTimer();
+      }
+
+      function renderRescueOptions() {
+        const grid = document.getElementById('rescueOptionsGrid');
+        grid.innerHTML = RESCUE_OPTIONS.map(opt => `
+          <div class="card rescue-option ${opt.id === selectedRescueId ? 'active' : ''}" data-opt="${opt.id}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <span class="pill ${opt.id === 'soapcap' ? 'pill-err' : (opt.id === 'gloss' ? 'pill-ok' : 'pill')}">${opt.badge}</span>
+                <span class="pill pill-outline mono">${opt.timing}</span>
+              </div>
+              <h3 style="margin:0; font-size:14.5px; font-weight:800;">${opt.title}</h3>
+              <ol class="rescue-steps">
+                ${opt.steps.map(s => `<li>${s}</li>`).join('')}
+              </ol>
+              <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted); background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:6px 8px;">
+                ${opt.note}
+              </div>
+            </div>
+            <button type="button" class="btn ${opt.id === selectedRescueId ? '' : 'btn-secondary'} launch-timer-btn" data-opt="${opt.id}" data-min="${opt.min}">
+              ▶ Launch ${opt.min} Min Timer
+            </button>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.rescue-option').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.launch-timer-btn')) return;
+            selectedRescueId = card.dataset.opt;
+            const opt = RESCUE_OPTIONS.find(o => o.id === selectedRescueId);
+            document.getElementById('timerContextPill').textContent = `Selected: ${opt.title}`;
+            renderRescueOptions();
+          });
+        });
+
+        grid.querySelectorAll('.launch-timer-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedRescueId = btn.dataset.opt;
+            const opt = RESCUE_OPTIONS.find(o => o.id === selectedRescueId);
+            document.getElementById('timerContextPill').textContent = `Selected: ${opt.title}`;
+            renderRescueOptions();
+            setTimerMinutes(parseInt(btn.dataset.min, 10), true);
+            document.getElementById('timerCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      }
+
+      document.querySelectorAll('.timer-preset').forEach(p => {
+        p.addEventListener('click', () => setTimerMinutes(parseInt(p.dataset.min, 10), false));
+      });
+      document.getElementById('timerStartPause').addEventListener('click', () => {
+        if (timerInterval) pauseTimer(); else startTimer();
+      });
+      document.getElementById('timerReset').addEventListener('click', () => {
+        stopAlert();
+        pauseTimer();
+        timerRemainingSec = timerTotalSec;
+        updateTimerUI();
+        document.getElementById('timerStatusBadge').textContent = 'Ready';
+        document.getElementById('timerStatusBadge').className = 'pill pill-outline';
+      });
+      document.getElementById('timerTestBeep').addEventListener('click', () => {
+        playBeep();
+        showToast('Beep test played');
+      });
+      document.getElementById('timerStopAlert').addEventListener('click', stopAlert);
+
+      /* =======================================================
+         9. TAB 6: PRO FLOOR GUIDE (SOP CHECKLIST)
+         ======================================================= */
+      let sopCategory = 'all';
+      let sopState = safeGetStorage('majirel_sop_v1', {});
+
+      function renderSOP() {
+        const total = SOP_ITEMS.length;
+        const done = SOP_ITEMS.filter(item => !!sopState[item.id]).length;
+        document.getElementById('sopProgressText').textContent = `${done} / ${total} Done`;
+        document.getElementById('sopProgressFill').style.width = `${(done / total) * 100}%`;
+
+        const cats = sopCategory === 'all'
+          ? ['Pre-Lightening', 'Balayage & Blending', 'Global & Deposit', 'Finish & Presentation']
+          : [sopCategory];
+
+        const container = document.getElementById('sopChecklistContainer');
+        container.innerHTML = cats.map(cat => {
+          const items = SOP_ITEMS.filter(i => i.cat === cat);
+          return `
+            <div class="checklist-group">
+              <div class="checklist-group-head">${cat}</div>
+              ${items.map(item => `
+                <label class="check-item ${sopState[item.id] ? 'checked' : ''}">
+                  <input type="checkbox" data-id="${item.id}" ${sopState[item.id] ? 'checked' : ''} />
+                  <div>
+                    <div class="check-title">${item.title}</div>
+                    <div class="check-note">${item.note}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            sopState[cb.dataset.id] = cb.checked;
+            safeSetStorage('majirel_sop_v1', sopState);
+            renderSOP();
+          });
+        });
+      }
+
+      document.querySelectorAll('#sopCategoryFilters .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          sopCategory = pill.dataset.cat;
+          document.querySelectorAll('#sopCategoryFilters .filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+          renderSOP();
+        });
+      });
+
+      document.getElementById('sopResetBtn').addEventListener('click', () => {
+        sopState = {};
+        safeSetStorage('majirel_sop_v1', sopState);
+        renderSOP();
+        showToast('Checklist reset');
+      });
+
+      /* =======================================================
+         10. TAB 7: DEVELOPERS & MULTI-BRAND MIX CALCULATOR
+         ======================================================= */
+      let calcBrand = 'all';
+      let activePresetId = 'l-maj';
+      let activeRatioValue = 1.5;
+
+      function renderOxydantCards() {
+        document.getElementById('oxydantCardsGrid').innerHTML = OXYDANTS.map(o => `
+          <div class="card oxy-card">
+            <div class="oxy-head">
+              <div>
+                <div class="oxy-vol">${o.vol}</div>
+                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">${o.pct} H₂O₂</div>
+              </div>
+              <span class="pill" style="font-size:11px;">${o.lift}</span>
+            </div>
+            <div>
+              <span class="oxy-block-label" style="color:var(--ok-ink);">✅ Kab Use Karein</span>
+              <ul class="oxy-list">${o.use.map(u => `<li>${u}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <span class="oxy-block-label" style="color:var(--err-ink);">❌ Kab Na Karein</span>
+              <ul class="oxy-list">${o.avoid.map(a => `<li>${a}</li>`).join('')}</ul>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function formatRatioLabel(r) {
+        return `1:${Number.isInteger(r) ? r : r}`;
+      }
+
+      function updateCalcOutput() {
+        const preset = MIX_PRESETS.find(p => p.id === activePresetId) || MIX_PRESETS[0];
+        if (!preset.ratios.includes(activeRatioValue)) {
+          activeRatioValue = preset.ratios[0];
+        }
+
+        const weight = Math.max(1, parseFloat(document.getElementById('calcWeightInput').value) || 0);
+        const devAmt = +(weight * activeRatioValue).toFixed(1);
+        const total = +(weight + devAmt).toFixed(1);
+
+        document.getElementById('calcActiveBrand').textContent = preset.brand;
+        document.getElementById('calcActiveName').textContent = preset.name;
+        document.getElementById('calcActiveRatioBadge').textContent = formatRatioLabel(activeRatioValue);
+
+        document.getElementById('calcOutColor').textContent = `${weight}g`;
+        document.getElementById('calcOutDev').textContent = `${devAmt}${preset.unit}`;
+        document.getElementById('calcOutTotal').textContent = `${total}g`;
+
+        document.getElementById('calcActiveMeta').innerHTML = `
+          <div><b>Category:</b> ${preset.category} · <b>Developer:</b> ${preset.dev}</div>
+          <div style="margin-top:3px; color:var(--ink-muted);">${preset.note}</div>
+        `;
+
+        // Ratio toggle buttons for multi-ratio products (Blond Studio, BlondMe, Blondor)
+        const toggleWrap = document.getElementById('calcRatioToggleWrap');
+        const toggleRow = document.getElementById('calcRatioToggles');
+        if (preset.ratios.length > 1) {
+          toggleWrap.style.display = 'block';
+          toggleRow.innerHTML = preset.ratios.map(r => `
+            <button type="button" class="filter-pill ${r === activeRatioValue ? 'active' : ''}" data-ratio="${r}">
+              ${formatRatioLabel(r)}
+            </button>
+          `).join('');
+          toggleRow.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeRatioValue = parseFloat(btn.dataset.ratio);
+              updateCalcOutput();
+            });
+          });
+        } else {
+          toggleWrap.style.display = 'none';
+        }
+
+        // Sync active quick weight pills
+        document.querySelectorAll('#calcQuickWeights .filter-pill').forEach(p => {
+          p.classList.toggle('active', parseFloat(p.dataset.g) === weight);
+        });
+      }
+
+      function renderCalcPresetsAndTable() {
+        const list = MIX_PRESETS.filter(p => calcBrand === 'all' || p.brand === calcBrand);
+        document.getElementById('presetCount').textContent = `${list.length} Presets`;
+
+        // Ensure active preset visible or fallback gracefully
+        if (!list.some(p => p.id === activePresetId) && list.length) {
+          activePresetId = list[0].id;
+          activeRatioValue = list[0].ratios[0];
+        }
+
+        document.getElementById('calcPresetGrid').innerHTML = list.map(p => `
+          <button type="button" class="preset-btn ${p.id === activePresetId ? 'active' : ''}" data-pid="${p.id}">
+            <span class="preset-brand">${p.brand}</span>
+            <span class="preset-name">${p.name}</span>
+            <span class="preset-ratio">${p.ratios.map(formatRatioLabel).join(' / ')}</span>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('#calcPresetGrid .preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activePresetId = btn.dataset.pid;
+            const found = MIX_PRESETS.find(x => x.id === activePresetId);
+            activeRatioValue = found.ratios[0];
+            renderCalcPresetsAndTable();
+            updateCalcOutput();
+          });
+        });
+
+        document.getElementById('masterTableBody').innerHTML = list.map(p => `
+          <tr class="master-row ${p.id === activePresetId ? 'active' : ''}" data-pid="${p.id}">
+            <td><b>${p.brand}</b></td>
+            <td>${p.name}</td>
+            <td class="mono"><b>${p.ratios.map(formatRatioLabel).join(' / ')}</b></td>
+            <td><span class="pill" style="font-size:10.5px;">${p.category}</span></td>
+            <td>${p.dev}</td>
+            <td style="color:var(--ink-muted);">${p.note}</td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('#masterTableBody .master-row').forEach(row => {
+          row.addEventListener('click', () => {
+            activePresetId = row.dataset.pid;
+            const found = MIX_PRESETS.find(x => x.id === activePresetId);
+            activeRatioValue = found.ratios[0];
+            renderCalcPresetsAndTable();
+            updateCalcOutput();
+            document.getElementById('calcOutputCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+
+        updateCalcOutput();
+      }
+
+      document.querySelectorAll('#calcBrandFilters .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          calcBrand = pill.dataset.brand;
+          document.querySelectorAll('#calcBrandFilters .filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+          renderCalcPresetsAndTable();
+        });
+      });
+
+      document.getElementById('calcWeightInput').addEventListener('input', updateCalcOutput);
+      document.querySelectorAll('#calcQuickWeights .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('calcWeightInput').value = btn.dataset.g;
+          updateCalcOutput();
+        });
+      });
+
+      document.getElementById('calcCopyBtn').addEventListener('click', function () {
+        const preset = MIX_PRESETS.find(p => p.id === activePresetId) || MIX_PRESETS[0];
+        const w = Math.max(1, parseFloat(document.getElementById('calcWeightInput').value) || 0);
+        const d = +(w * activeRatioValue).toFixed(1);
+        const t = +(w + d).toFixed(1);
+        const txt = `${preset.brand} ${preset.name} (${formatRatioLabel(activeRatioValue)}) — ${w}g Color/Powder + ${d}${preset.unit} ${preset.dev} = ${t}g Total Bowl`;
+        copyText(txt, this);
+      });
+
+      /* =======================================================
+         11. INITIALIZE ALL MODULES
+         ======================================================= */
+      renderDecoder('7.35');
+      renderShadeCard();
+      renderCocktails();
+      renderTerms();
+      renderRedCare();
+      updateBoosterCalc();
+      renderRescueOptions();
+      updateTimerUI();
+      renderSOP();
+      renderOxydantCards();
+      renderCalcPresetsAndTable();
+    })();
+  </script>
+</body>
+</html>
