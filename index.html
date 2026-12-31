@@ -892,26 +892,109 @@
       line-height: 1.4;
     }
 
+    .cocktail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .cocktail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .cocktail-grid { grid-template-columns: 1fr; }
+    }
+
     .cocktail-card {
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cocktail-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cocktail-photo-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .cocktail-photo-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.28s ease;
+    }
+
+    .cocktail-card:hover .cocktail-photo-btn img {
+      transform: scale(1.03);
+    }
+
+    .cocktail-photo-overlay {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .photo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(28, 27, 25, 0.78);
+      color: #F9F6F1;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .cocktail-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      flex: 1;
     }
 
     .cocktail-top {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
     }
 
     .swatch-dot-lg {
-      width: 34px;
-      height: 34px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       flex-shrink: 0;
+      margin-top: 2px;
       border: 1px solid rgba(28, 27, 25, 0.2);
-      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.16);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(0, 0, 0, 0.16);
     }
 
     .cocktail-title {
@@ -935,7 +1018,7 @@
       border-radius: 8px;
       padding: 9px 11px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.45;
       color: var(--ink);
       word-break: break-word;
@@ -946,12 +1029,154 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-top: auto;
     }
 
     .cocktail-finish {
       font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.35;
+    }
+
+    /* Full-Screen Client Consultation Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(28, 27, 25, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .lightbox-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(28, 27, 25, 0.82);
+      color: #F9F6F1;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .lightbox-close:hover { background: #1C1B19; }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(28, 27, 25, 0.72);
+      color: #F9F6F1;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .lightbox-nav:hover { background: #1C1B19; }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+
+    .lightbox-counter {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(28, 27, 25, 0.78);
+      color: #F9F6F1;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+
+    .lightbox-info {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lightbox-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
     }
 
     /* ===== TAB 3: Client Terms ===== */
@@ -1769,12 +1994,12 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--ink-muted);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px; font-size:12px; color:var(--ink-muted);">
         <span id="cocktailCount">Showing 30 of 30 cocktails</span>
-        <span>Tap <b>Copy Formula</b> for quick bowl note</span>
+        <span>Tap any <b>photo</b> for full-screen client preview · <b>./images/cocktails/</b></span>
       </div>
 
-      <div class="grid-2" id="cocktailGrid"></div>
+      <div class="cocktail-grid" id="cocktailGrid"></div>
     </section>
 
     <!-- ======================================================= -->
@@ -2235,6 +2460,36 @@
     </footer>
   </main>
 
+  <!-- Full-Screen Cocktail Photo Lightbox -->
+  <div id="cocktailLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 30</span>
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">✕</button>
+        <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous shade">‹</button>
+        <button type="button" id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next shade">›</button>
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-title-row">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
+              <span id="lightboxBrand" class="pill pill-dark">Brand</span>
+              <span id="lightboxLift" class="pill">Required Lift</span>
+            </div>
+            <h3 id="lightboxTitle" class="lightbox-title">Cocktail Name</h3>
+          </div>
+          <span id="lightboxFile" class="pill pill-outline mono" style="font-size:10.5px;">file.jpg</span>
+        </div>
+        <div id="lightboxFormula" class="formula-box"></div>
+        <div class="lightbox-actions">
+          <span id="lightboxFinish" class="cocktail-finish" style="font-size:13px;"></span>
+          <button type="button" id="lightboxCopyBtn" class="btn btn-sm">Copy Formula</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2352,43 +2607,43 @@
         { code: '7.45',  name: 'Auburn Mahogany',     family: 'red', hex: '#9C4B32' }
       ];
 
-      // 30 Exact Multi-Brand Salon Cocktails
+      // 30 Exact Multi-Brand Salon Cocktails (with ./images/cocktails/ filenames)
       const COCKTAILS = [
         // Wella Professionals (10)
-        { brand: 'Wella', name: 'Honey Blonde', formula: '10/38 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm creamy golden-beige blonde', swatch: '#D6B882' },
-        { brand: 'Wella', name: 'Ash Blonde', formula: '10/8 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9–10 (Inside of Banana Peel)', finish: 'Cool smoky icy blonde', swatch: '#C9C4B8' },
-        { brand: 'Wella', name: 'Cotton Candy Silver', formula: '10/1 (20ml) + 0/66 (5ml) + 0/88 (5ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Silver with pastel pink & lavender tint', swatch: '#CFC2CE' },
-        { brand: 'Wella', name: 'Eggplant Purple', formula: '55/66 (20ml) + 0/65 (20ml) + 0/28 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or dark base', finish: 'Deep glossy plum / aubergine', swatch: '#4B243E' },
-        { brand: 'Wella', name: 'Violet Blonde', formula: '10/0 (30ml) + 10/96 (30ml) + 3% / 10 Vol (120ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Soft icy platinum with lilac glow', swatch: '#CFC6D4' },
-        { brand: 'Wella', name: 'Steel Silver', formula: '12/61 (15ml) + 12/81 (15ml) + 3% / 10 Vol (30ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark metallic gunmetal silver', swatch: '#7D8087' },
-        { brand: 'Wella', name: 'Rose Pink', formula: '10/0 (10ml) + 0/65 (10ml) + 0/45 (10ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft pastel blush-pink & rose-gold', swatch: '#DDA3A5' },
-        { brand: 'Wella', name: 'Blue-Black', formula: '22/0 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Jet black with navy-blue sheen', swatch: '#171E2C' },
-        { brand: 'Wella', name: 'Deep Purple', formula: '55/66 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or virgin dark hair', finish: 'Cool dark indigo-violet', swatch: '#35234B' },
-        { brand: 'Wella', name: 'Fiery Copper Red / Auburn', formula: '77/46 (20ml) + 0/43 (20ml) + 0/45 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 6–7 (Orange/Copper)', finish: 'Bright warm copper-red with mahogany shine', swatch: '#A63A24' },
+        { brand: 'Wella', photo: 'wella-honey-blonde.jpg', name: 'Honey Blonde', formula: '10/38 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm creamy golden-beige blonde', swatch: '#D6B882' },
+        { brand: 'Wella', photo: 'wella-ash-blonde.jpg', name: 'Ash Blonde', formula: '10/8 (30ml) + 3% / 10 Vol (60ml)', lift: 'Level 9–10 (Inside of Banana Peel)', finish: 'Cool smoky icy blonde', swatch: '#C9C4B8' },
+        { brand: 'Wella', photo: 'wella-cotton-candy-silver.jpg', name: 'Cotton Candy Silver', formula: '10/1 (20ml) + 0/66 (5ml) + 0/88 (5ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Silver with pastel pink & lavender tint', swatch: '#CFC2CE' },
+        { brand: 'Wella', photo: 'wella-eggplant-purple.jpg', name: 'Eggplant Purple', formula: '55/66 (20ml) + 0/65 (20ml) + 0/28 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or dark base', finish: 'Deep glossy plum / aubergine', swatch: '#4B243E' },
+        { brand: 'Wella', photo: 'wella-violet-blonde.jpg', name: 'Violet Blonde', formula: '10/0 (30ml) + 10/96 (30ml) + 3% / 10 Vol (120ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Soft icy platinum with lilac glow', swatch: '#CFC6D4' },
+        { brand: 'Wella', photo: 'wella-steel-silver.jpg', name: 'Steel Silver', formula: '12/61 (15ml) + 12/81 (15ml) + 3% / 10 Vol (30ml)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark metallic gunmetal silver', swatch: '#7D8087' },
+        { brand: 'Wella', photo: 'wella-rose-pink.jpg', name: 'Rose Pink', formula: '10/0 (10ml) + 0/65 (10ml) + 0/45 (10ml) + 3% / 10 Vol (60ml)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft pastel blush-pink & rose-gold', swatch: '#DDA3A5' },
+        { brand: 'Wella', photo: 'wella-blue-black.jpg', name: 'Blue-Black', formula: '22/0 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Jet black with navy-blue sheen', swatch: '#171E2C' },
+        { brand: 'Wella', photo: 'wella-deep-purple.jpg', name: 'Deep Purple', formula: '55/66 (30ml) + 0/88 (30ml) + 6% / 20 Vol (60ml)', lift: 'Level 5–6 or virgin dark hair', finish: 'Cool dark indigo-violet', swatch: '#35234B' },
+        { brand: 'Wella', photo: 'wella-fiery-copper-red.jpg', name: 'Fiery Copper Red / Auburn', formula: '77/46 (20ml) + 0/43 (20ml) + 0/45 (20ml) + 6% / 20 Vol (60ml)', lift: 'Level 6–7 (Orange/Copper)', finish: 'Bright warm copper-red with mahogany shine', swatch: '#A63A24' },
 
         // L'Oréal Professionnel (10)
-        { brand: "L'Oréal", name: 'Champagne Honey Gloss', formula: 'Dia Light 9.31 (30ml) + 10.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm sunlit champagne honey', swatch: '#D6BE91' },
-        { brand: "L'Oréal", name: 'Icy Pearl Platinum', formula: 'Dia Light 10.12 (35ml) + 10.21 (15ml) + 6 Vol (75ml) (1:1.5)', lift: 'Level 10 (Inside of Banana Peel)', finish: 'Clean icy pearl platinum', swatch: '#DDD6CE' },
-        { brand: "L'Oréal", name: 'Creamy Beige Blonde', formula: 'Dia Light 9.02 (30ml) + 9.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Yellow / Pale Yellow)', finish: 'Soft creamy neutral-beige blonde', swatch: '#CEBFA4' },
-        { brand: "L'Oréal", name: 'Dusty Rose Quartz', formula: 'Dia Light 10.22 (30ml) + 9.02 (15ml) + Red Booster (3g) + 6 Vol (72ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft dusty pastel rose pink', swatch: '#D5A9AB' },
-        { brand: "L'Oréal", name: 'Lavender Lilac Mist', formula: 'Dia Light 10.22 (30ml) + 9.11 (15ml) + Violet Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft lavender lilac pastel blonde', swatch: '#BEB0C8' },
-        { brand: "L'Oréal", name: 'Smoky Titanium Silver', formula: 'Dia Light 9.11 (30ml) + 8.11 (15ml) + Blue Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Cool metallic smoky titanium grey', swatch: '#8A8C8F' },
-        { brand: "L'Oréal", name: 'Rich Caramel Toffee', formula: 'Dia Richesse 7.35 (30ml) + 8.34 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 7 (Yellow-Orange)', finish: 'Rich warm caramel toffee', swatch: '#A66F41' },
-        { brand: "L'Oréal", name: 'Cool Mushroom Brunette', formula: 'Majirel Cool Cover 6.1 (30ml) + 7.11 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 6–7 or virgin base', finish: 'Cool earthy ash mushroom brown', swatch: '#6F665B' },
-        { brand: "L'Oréal", name: 'Velvet Burgundy Plum', formula: 'Majirel 5.20 (30ml) + 4.26 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 5–6 or dark hair', finish: 'Deep velvety burgundy plum', swatch: '#532538' },
-        { brand: "L'Oréal", name: 'Midnight Sapphire Black', formula: 'Majirel 1 (30ml) + Blue Mix (15g) + 20 Vol (67.5ml) (1:1.5)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy blue-black with sapphire sheen', swatch: '#141B2D' },
+        { brand: "L'Oréal", photo: 'loreal-champagne-honey.jpg', name: 'Champagne Honey Gloss', formula: 'Dia Light 9.31 (30ml) + 10.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Pale Yellow)', finish: 'Warm sunlit champagne honey', swatch: '#D6BE91' },
+        { brand: "L'Oréal", photo: 'loreal-icy-pearl-platinum.jpg', name: 'Icy Pearl Platinum', formula: 'Dia Light 10.12 (35ml) + 10.21 (15ml) + 6 Vol (75ml) (1:1.5)', lift: 'Level 10 (Inside of Banana Peel)', finish: 'Clean icy pearl platinum', swatch: '#DDD6CE' },
+        { brand: "L'Oréal", photo: 'loreal-creamy-beige-blonde.jpg', name: 'Creamy Beige Blonde', formula: 'Dia Light 9.02 (30ml) + 9.13 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 9 (Yellow / Pale Yellow)', finish: 'Soft creamy neutral-beige blonde', swatch: '#CEBFA4' },
+        { brand: "L'Oréal", photo: 'loreal-dusty-rose-quartz.jpg', name: 'Dusty Rose Quartz', formula: 'Dia Light 10.22 (30ml) + 9.02 (15ml) + Red Booster (3g) + 6 Vol (72ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft dusty pastel rose pink', swatch: '#D5A9AB' },
+        { brand: "L'Oréal", photo: 'loreal-lavender-lilac-mist.jpg', name: 'Lavender Lilac Mist', formula: 'Dia Light 10.22 (30ml) + 9.11 (15ml) + Violet Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 10 (Pale Yellow)', finish: 'Soft lavender lilac pastel blonde', swatch: '#BEB0C8' },
+        { brand: "L'Oréal", photo: 'loreal-smoky-titanium-silver.jpg', name: 'Smoky Titanium Silver', formula: 'Dia Light 9.11 (30ml) + 8.11 (15ml) + Blue Booster (4g) + 6 Vol (73.5ml) (1:1.5)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Cool metallic smoky titanium grey', swatch: '#8A8C8F' },
+        { brand: "L'Oréal", photo: 'loreal-rich-caramel-toffee.jpg', name: 'Rich Caramel Toffee', formula: 'Dia Richesse 7.35 (30ml) + 8.34 (20ml) + 9 Vol (75ml) (1:1.5)', lift: 'Level 7 (Yellow-Orange)', finish: 'Rich warm caramel toffee', swatch: '#A66F41' },
+        { brand: "L'Oréal", photo: 'loreal-cool-mushroom-brunette.jpg', name: 'Cool Mushroom Brunette', formula: 'Majirel Cool Cover 6.1 (30ml) + 7.11 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 6–7 or virgin base', finish: 'Cool earthy ash mushroom brown', swatch: '#6F665B' },
+        { brand: "L'Oréal", photo: 'loreal-velvet-burgundy-plum.jpg', name: 'Velvet Burgundy Plum', formula: 'Majirel 5.20 (30ml) + 4.26 (20ml) + 20 Vol (75ml) (1:1.5)', lift: 'Level 5–6 or dark hair', finish: 'Deep velvety burgundy plum', swatch: '#532538' },
+        { brand: "L'Oréal", photo: 'loreal-midnight-sapphire-black.jpg', name: 'Midnight Sapphire Black', formula: 'Majirel 1 (30ml) + Blue Mix (15g) + 20 Vol (67.5ml) (1:1.5)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy blue-black with sapphire sheen', swatch: '#141B2D' },
 
         // Schwarzkopf Professional (10)
-        { brand: 'Schwarzkopf', name: 'Vanilla Sand Blonde', formula: 'Igora Vibrance 9,5-4 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Gel Activator (50ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Warm creamy vanilla sand blonde', swatch: '#DAC9A8' },
-        { brand: 'Schwarzkopf', name: 'Glacial Steel Ice', formula: 'Igora Vibrance 9,5-1 (30ml) + 9,5-21 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Crisp icy platinum steel blonde', swatch: '#C8CBD0' },
-        { brand: 'Schwarzkopf', name: 'Pastel Strawberry Blush', formula: 'Igora Vibrance 9,5-18 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Pastel strawberry pink & blush blonde', swatch: '#DDB4AC' },
-        { brand: 'Schwarzkopf', name: 'Amethyst Violet Pearl', formula: 'Igora Vibrance 9,5-19 (30ml) + 9,5-98 (15ml) + 1.9% / 6 Vol Activator (45ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Vibrant amethyst violet pearl', swatch: '#A280AD' },
-        { brand: 'Schwarzkopf', name: 'Charcoal Chrome Metallic', formula: 'Igora Royal Silver Whites Slate Grey (30ml) + 0-11 Anti-Yellow (10g) + 3% / 10 Vol (40ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark charcoal chrome metallic grey', swatch: '#585A5E' },
-        { brand: 'Schwarzkopf', name: 'Sunlit Honey Caramel', formula: 'Igora Vibrance 8-46 (30ml) + 9-55 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 8 (Yellow)', finish: 'Warm sunlit honey caramel', swatch: '#C49257' },
-        { brand: 'Schwarzkopf', name: 'Cool Espresso Ash', formula: 'Igora Royal 5-1 (30ml) + 6-12 (20ml) + 0-22 Anti-Orange (5g) + 6% / 20 Vol (55ml) (1:1)', lift: 'Level 5–6 or virgin brown', finish: 'Cool espresso ash brown', swatch: '#534942' },
-        { brand: 'Schwarzkopf', name: 'Copper Sunset Terracotta', formula: 'Igora Royal 7-77 (30ml) + 8-77 (20ml) + 0-77 Copper Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 7 (Orange)', finish: 'Rich terracotta copper sunset', swatch: '#BD5D2F' },
-        { brand: 'Schwarzkopf', name: 'Royal Aubergine Violet', formula: 'Igora Royal 5-99 (30ml) + 4-99 (20ml) + 0-99 Violet Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 5–6 or dark base', finish: 'Deep royal aubergine violet', swatch: '#4B2142' },
-        { brand: 'Schwarzkopf', name: 'Onyx Blue-Black', formula: 'Igora Royal 1-1 (30ml) + 0-22 (10g) + 6% / 20 Vol (40ml) (1:1)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy onyx blue-black finish', swatch: '#1A2029' }
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-vanilla-sand.jpg', name: 'Vanilla Sand Blonde', formula: 'Igora Vibrance 9,5-4 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Gel Activator (50ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Warm creamy vanilla sand blonde', swatch: '#DAC9A8' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-glacial-steel-ice.jpg', name: 'Glacial Steel Ice', formula: 'Igora Vibrance 9,5-1 (30ml) + 9,5-21 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Crisp icy platinum steel blonde', swatch: '#C8CBD0' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-pastel-strawberry.jpg', name: 'Pastel Strawberry Blush', formula: 'Igora Vibrance 9,5-18 (30ml) + 9,5-49 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 10 (Pale Yellow)', finish: 'Pastel strawberry pink & blush blonde', swatch: '#DDB4AC' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-amethyst-violet.jpg', name: 'Amethyst Violet Pearl', formula: 'Igora Vibrance 9,5-19 (30ml) + 9,5-98 (15ml) + 1.9% / 6 Vol Activator (45ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Vibrant amethyst violet pearl', swatch: '#A280AD' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-charcoal-chrome.jpg', name: 'Charcoal Chrome Metallic', formula: 'Igora Royal Silver Whites Slate Grey (30ml) + 0-11 Anti-Yellow (10g) + 3% / 10 Vol (40ml) (1:1)', lift: 'Level 9–10 (Pale Yellow)', finish: 'Dark charcoal chrome metallic grey', swatch: '#585A5E' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-sunlit-honey-caramel.jpg', name: 'Sunlit Honey Caramel', formula: 'Igora Vibrance 8-46 (30ml) + 9-55 (20ml) + 1.9% / 6 Vol Activator (50ml) (1:1)', lift: 'Level 8 (Yellow)', finish: 'Warm sunlit honey caramel', swatch: '#C49257' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-cool-espresso-ash.jpg', name: 'Cool Espresso Ash', formula: 'Igora Royal 5-1 (30ml) + 6-12 (20ml) + 0-22 Anti-Orange (5g) + 6% / 20 Vol (55ml) (1:1)', lift: 'Level 5–6 or virgin brown', finish: 'Cool espresso ash brown', swatch: '#534942' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-copper-sunset.jpg', name: 'Copper Sunset Terracotta', formula: 'Igora Royal 7-77 (30ml) + 8-77 (20ml) + 0-77 Copper Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 7 (Orange)', finish: 'Rich terracotta copper sunset', swatch: '#BD5D2F' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-royal-aubergine.jpg', name: 'Royal Aubergine Violet', formula: 'Igora Royal 5-99 (30ml) + 4-99 (20ml) + 0-99 Violet Concentrate (10g) + 6% / 20 Vol (60ml) (1:1)', lift: 'Level 5–6 or dark base', finish: 'Deep royal aubergine violet', swatch: '#4B2142' },
+        { brand: 'Schwarzkopf', photo: 'schwarzkopf-onyx-blue-black.jpg', name: 'Onyx Blue-Black', formula: 'Igora Royal 1-1 (30ml) + 0-22 (10g) + 6% / 20 Vol (40ml) (1:1)', lift: 'No Bleach (Level 1–4 direct)', finish: 'Glossy onyx blue-black finish', swatch: '#1A2029' }
       ];
 
       // 13 Exact Client Terms → Majirel Mapping
@@ -2926,27 +3181,128 @@
       });
 
       /* =======================================================
-         5. TAB 2: 30 SALON COCKTAILS
+         5. TAB 2: 30 SALON COCKTAILS (Photo Gallery + Lightbox)
          ======================================================= */
       let cocktailBrand = 'all';
+      let currentCocktailList = COCKTAILS.slice();
+      let lightboxIndex = -1;
       const cocktailSearch = document.getElementById('cocktailSearch');
       const cocktailClear = document.getElementById('cocktailSearchClear');
+
+      // Realistic back-of-head hair-sheen SVG fallback when a local ./images/cocktails/*.jpg is absent
+      function buildHairFallbackSvg(hex, label) {
+        const [r, g, b] = hexToRgb(hex || '#9A7856');
+        const hi = rgbToHex(r + 58, g + 50, b + 44);
+        const mid = rgbToHex(r, g, b);
+        const lo = rgbToHex(r - 48, g - 44, b - 42);
+        const deep = rgbToHex(r - 78, g - 72, b - 68);
+        const safeLabel = String(label || '').replace(/[<>&"']/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2ECE2"/>
+              <stop offset="100%" stop-color="#E3DACB"/>
+            </linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="${deep}"/>
+              <stop offset="28%" stop-color="${mid}"/>
+              <stop offset="50%" stop-color="${hi}"/>
+              <stop offset="72%" stop-color="${mid}"/>
+              <stop offset="100%" stop-color="${lo}"/>
+            </linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+              <stop offset="34%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+              <stop offset="58%" stop-color="#000000" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <path d="M210 600 C220 480 285 450 325 430 L475 430 C515 450 580 480 590 600 Z" fill="#D5CEC5" opacity="0.65"/>
+          <path d="M280 230 C275 110 330 48 400 48 C470 48 525 110 520 230 C535 335 552 440 538 560 C495 572 450 556 400 572 C350 556 305 572 262 560 C248 440 265 335 280 230 Z" fill="url(#hair)"/>
+          <path d="M312 105 C292 205 335 290 314 405 C304 460 302 510 312 555" fill="none" stroke="${hi}" stroke-width="18" stroke-linecap="round" opacity="0.32"/>
+          <path d="M372 78 C355 185 398 275 376 395 C362 465 368 518 378 562" fill="none" stroke="${hi}" stroke-width="22" stroke-linecap="round" opacity="0.36"/>
+          <path d="M436 82 C422 192 466 282 442 402 C430 468 434 516 444 560" fill="none" stroke="${hi}" stroke-width="18" stroke-linecap="round" opacity="0.30"/>
+          <path d="M492 120 C478 215 516 298 496 410 C486 465 488 508 496 550" fill="none" stroke="${lo}" stroke-width="14" stroke-linecap="round" opacity="0.38"/>
+          <path d="M280 230 C275 110 330 48 400 48 C470 48 525 110 520 230 C535 335 552 440 538 560 C495 572 450 556 400 572 C350 556 305 572 262 560 C248 440 265 335 280 230 Z" fill="url(#sheen)"/>
+          <text x="400" y="586" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#5E584F">${safeLabel}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      // Attach onerror handler safely without brittle inline string escaping
+      function applyPhotoFallback(imgEl, cocktail) {
+        if (!imgEl) return;
+        imgEl.onerror = function () {
+          if (imgEl.dataset.fallbackApplied) return;
+          imgEl.dataset.fallbackApplied = '1';
+          imgEl.src = buildHairFallbackSvg(cocktail.swatch, cocktail.name);
+        };
+      }
+
+      function renderLightboxAt(idx) {
+        if (!currentCocktailList.length) return;
+        lightboxIndex = (idx + currentCocktailList.length) % currentCocktailList.length;
+        const c = currentCocktailList[lightboxIndex];
+        const imgEl = document.getElementById('lightboxImg');
+        imgEl.dataset.fallbackApplied = '';
+        imgEl.alt = `${c.brand} ${c.name} back-of-head hair color shade`;
+        applyPhotoFallback(imgEl, c);
+        imgEl.src = `./images/cocktails/${c.photo}`;
+
+        document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${currentCocktailList.length}`;
+        document.getElementById('lightboxBrand').textContent = c.brand;
+        document.getElementById('lightboxLift').textContent = c.lift;
+        document.getElementById('lightboxTitle').textContent = c.name;
+        document.getElementById('lightboxFile').textContent = c.photo;
+        document.getElementById('lightboxFormula').textContent = c.formula;
+        document.getElementById('lightboxFinish').textContent = c.finish;
+
+        const copyBtn = document.getElementById('lightboxCopyBtn');
+        copyBtn.textContent = 'Copy Formula';
+        copyBtn.classList.remove('copied');
+        copyBtn.onclick = () => copyText(`${c.brand} — ${c.name}: ${c.formula} | Base: ${c.lift}`, copyBtn);
+      }
+
+      function openLightbox(idx) {
+        renderLightboxAt(idx);
+        document.getElementById('cocktailLightbox').classList.add('open');
+        document.body.classList.add('lightbox-open');
+      }
+
+      function closeLightbox() {
+        document.getElementById('cocktailLightbox').classList.remove('open');
+        document.body.classList.remove('lightbox-open');
+      }
+
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev').addEventListener('click', () => renderLightboxAt(lightboxIndex - 1));
+      document.getElementById('lightboxNext').addEventListener('click', () => renderLightboxAt(lightboxIndex + 1));
+      document.getElementById('cocktailLightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'cocktailLightbox') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('cocktailLightbox').classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') renderLightboxAt(lightboxIndex - 1);
+        else if (e.key === 'ArrowRight') renderLightboxAt(lightboxIndex + 1);
+      });
 
       function renderCocktails() {
         const q = cocktailSearch.value.trim().toLowerCase();
         cocktailClear.classList.toggle('visible', q.length > 0);
 
-        const list = COCKTAILS.filter(c => {
+        currentCocktailList = COCKTAILS.filter(c => {
           const brandOk = cocktailBrand === 'all' || c.brand === cocktailBrand;
-          const qOk = !q || `${c.name} ${c.brand} ${c.formula} ${c.lift} ${c.finish}`.toLowerCase().includes(q);
+          const qOk = !q || `${c.name} ${c.brand} ${c.formula} ${c.lift} ${c.finish} ${c.photo}`.toLowerCase().includes(q);
           return brandOk && qOk;
         });
 
-        document.getElementById('cocktailCount').textContent = `Showing ${list.length} of ${COCKTAILS.length} cocktails`;
+        document.getElementById('cocktailCount').textContent = `Showing ${currentCocktailList.length} of ${COCKTAILS.length} cocktails`;
 
         const grid = document.getElementById('cocktailGrid');
-        if (!list.length) {
-          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No cocktail matched "<b>${q}</b>". <br><button type="button" class="btn btn-secondary btn-sm" id="resetCocktailBtn" style="margin-top:10px;">Reset Search</button></div>`;
+        if (!currentCocktailList.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No cocktail matched "<b>${escapeAttr(q)}</b>". <br><button type="button" class="btn btn-secondary btn-sm" id="resetCocktailBtn" style="margin-top:10px;">Reset Search</button></div>`;
           const rb = document.getElementById('resetCocktailBtn');
           if (rb) rb.addEventListener('click', () => {
             cocktailSearch.value = '';
@@ -2957,25 +3313,46 @@
           return;
         }
 
-        grid.innerHTML = list.map((c, idx) => `
-          <div class="card cocktail-card">
-            <div class="cocktail-top">
-              <div class="swatch-dot-lg hair-swatch-lit" style="background:${c.swatch};"></div>
-              <div style="min-width:0; flex:1;">
-                <h3 class="cocktail-title">${c.name}</h3>
-                <div class="cocktail-badges">
-                  <span class="pill pill-dark">${c.brand}</span>
-                  <span class="pill">${c.lift}</span>
+        grid.innerHTML = currentCocktailList.map((c, idx) => `
+          <article class="card cocktail-card">
+            <button type="button" class="cocktail-photo-btn" data-open-lightbox="${idx}" aria-label="View ${escapeAttr(c.name)} full-screen">
+              <img loading="lazy" src="./images/cocktails/${c.photo}" alt="${escapeAttr(c.brand + ' ' + c.name)} back-of-head hair shade" data-cidx="${idx}" />
+              <div class="cocktail-photo-overlay">
+                <span class="photo-badge">${c.brand}</span>
+                <span class="photo-badge">⤢ Preview</span>
+              </div>
+            </button>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <div class="swatch-dot-lg hair-swatch-lit" style="background:${c.swatch};"></div>
+                <div style="min-width:0; flex:1;">
+                  <h3 class="cocktail-title">${c.name}</h3>
+                  <div class="cocktail-badges">
+                    <span class="pill">${c.lift}</span>
+                  </div>
                 </div>
               </div>
+              <div class="formula-box">${c.formula}</div>
+              <div class="cocktail-footer">
+                <span class="cocktail-finish">${c.finish}</span>
+                <button type="button" class="btn btn-secondary btn-sm copy-cocktail-btn" data-copy="${escapeAttr(c.brand + ' — ' + c.name + ': ' + c.formula + ' | Base: ' + c.lift)}">Copy Formula</button>
+              </div>
             </div>
-            <div class="formula-box">${c.formula}</div>
-            <div class="cocktail-footer">
-              <span class="cocktail-finish">${c.finish}</span>
-              <button type="button" class="btn btn-secondary btn-sm copy-cocktail-btn" data-copy="${escapeAttr(c.brand + ' — ' + c.name + ': ' + c.formula + ' | Base: ' + c.lift)}">Copy Formula</button>
-            </div>
-          </div>
+          </article>
         `).join('');
+
+        // Wire automatic SVG hair-sheen fallback on every image
+        grid.querySelectorAll('img[data-cidx]').forEach(img => {
+          const item = currentCocktailList[parseInt(img.dataset.cidx, 10)];
+          applyPhotoFallback(img, item);
+          if (img.complete && img.naturalWidth === 0) {
+            img.onerror();
+          }
+        });
+
+        grid.querySelectorAll('[data-open-lightbox]').forEach(btn => {
+          btn.addEventListener('click', () => openLightbox(parseInt(btn.dataset.openLightbox, 10)));
+        });
 
         grid.querySelectorAll('.copy-cocktail-btn').forEach(btn => {
           btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
